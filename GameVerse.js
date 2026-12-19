@@ -457,6 +457,7 @@ function initGenshin() {
         let elemenAktif = "all";
 
         /* ---------- Chip elemen dengan jumlah karakter ---------- */
+        wadahChip.replaceChildren();   /* kosongkan dulu, supaya tombol tidak pernah dobel */
         Object.keys(NAMA_ELEMEN).forEach(e => {
             const total = KARAKTER.filter(a => a[1] === e).length;
             const b = document.createElement("button");
@@ -854,6 +855,7 @@ function initHSR() {
         let tim = [];             /* indeks KARAKTER yang masuk tim */
 
         /* ---------- Tombol elemen berbentuk berlian ---------- */
+        wadahElemen.replaceChildren();   /* kosongkan dulu, supaya tombol tidak pernah dobel */
         Object.keys(NAMA_ELEMEN).forEach(e => {
             const b = document.createElement("button");
             b.type = "button";
@@ -1403,6 +1405,7 @@ function initWuwa() {
         let elemenAktif = "all";
 
         /* ---------- Tombol filter elemen ---------- */
+        wadahElemen.replaceChildren();   /* kosongkan dulu, supaya tombol tidak pernah dobel */
         Object.keys(NAMA_ELEMEN).forEach(e => {
             const b = document.createElement("button");
             b.type = "button";
