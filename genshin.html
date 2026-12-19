@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar lengkap karakter Genshin Impact. Filter berdasarkan rarity, elemen, senjata, atau cari nama karakter.">
+    <meta name="theme-color" content="#8ec5ea">
+    <title>Genshin Impact | GameVerse</title>
+
+    <!-- Font: Cinzel (judul) dan Poppins (teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="genshin.css">
+</head>
+<body data-page="genshin">
+    <!-- Latar: padang rumput Teyvat + sinar matahari, awan, angin, daun, dan serbuk sari -->
+    <div class="dunia" aria-hidden="true">
+        <div class="padang">
+            <span class="matahari"></span>
+            <span class="sinar"></span>
+            <span class="cahaya-pohon"></span>
+            <span class="orb o1"></span>
+            <span class="orb o2"></span>
+            <span class="orb o3"></span>
+        </div>
+
+        <div class="awan a1"></div>
+        <div class="awan a2"></div>
+        <div class="awan a3"></div>
+
+        <div class="angin">
+            <i style="--y:20%; --p:180px; --d:9s;  --t:-2s;"></i>
+            <i style="--y:30%; --p:130px; --d:11s; --t:-7s;"></i>
+            <i style="--y:42%; --p:220px; --d:8s;  --t:-4s;"></i>
+            <i style="--y:55%; --p:150px; --d:12s; --t:-9s;"></i>
+            <i style="--y:66%; --p:200px; --d:10s; --t:-1s;"></i>
+            <i style="--y:75%; --p:120px; --d:13s; --t:-6s;"></i>
+        </div>
+
+        <div class="partikel">
+            <i class="biji" style="--x:6%;  --u:5px; --d:24s; --t:-3s;"></i>
+            <i class="biji" style="--x:15%; --u:4px; --d:30s; --t:-15s;"></i>
+            <i class="biji" style="--x:26%; --u:6px; --d:26s; --t:-8s;"></i>
+            <i class="biji" style="--x:37%; --u:4px; --d:22s; --t:-18s;"></i>
+            <i class="biji" style="--x:46%; --u:5px; --d:28s; --t:-11s;"></i>
+            <i class="biji" style="--x:55%; --u:3px; --d:20s; --t:-5s;"></i>
+            <i class="biji" style="--x:64%; --u:6px; --d:27s; --t:-20s;"></i>
+            <i class="biji" style="--x:73%; --u:4px; --d:23s; --t:-9s;"></i>
+            <i class="biji" style="--x:84%; --u:5px; --d:29s; --t:-13s;"></i>
+            <i class="biji" style="--x:93%; --u:3px; --d:21s; --t:-2s;"></i>
+
+            <i class="daun" style="--x:10%; --u:10px; --d:26s; --t:-4s;"></i>
+            <i class="daun" style="--x:28%; --u:12px; --d:32s; --t:-17s;"></i>
+            <i class="daun" style="--x:45%; --u:9px;  --d:28s; --t:-9s;"></i>
+            <i class="daun" style="--x:62%; --u:11px; --d:34s; --t:-22s;"></i>
+            <i class="daun" style="--x:78%; --u:10px; --d:30s; --t:-12s;"></i>
+            <i class="daun" style="--x:90%; --u:12px; --d:27s; --t:-6s;"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <span class="label">✦ Arsip Karakter</span>
+        <h1>Genshin Impact</h1>
+
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">← Daftar Game</a></li>
+                <li><a href="#karakter">Karakter</a></li>
+                <li><a href="saran.html">Saran</a></li>
+            </ul>
+        </nav>
+
+        <p class="pengantar">Genshin Impact adalah game open-world action RPG gratis buatan HoYoverse (miHoYo) yang rilis pada September 2020 dan berlatar di dunia Teyvat. Setiap karakter memiliki satu dari tujuh elemen serta salah satu dari lima jenis senjata. Gunakan filter di bawah untuk menemukan karakter yang kamu cari.</p>
+    </header>
+
+    <main>
+        <section id="karakter" aria-labelledby="judul-karakter">
+            <h2 class="judul-seksi" id="judul-karakter">Daftar Karakter</h2>
+            <p class="subjudul">Arahkan kursor ke karakter untuk melihat deskripsi singkatnya.</p>
+
+            <!-- Filter -->
+            <div class="filter">
+                <div class="fg">
+                    <label for="f-rarity">Rarity</label>
+                    <select id="f-rarity">
+                        <option value="all">All</option>
+                        <option value="5">5 Bintang</option>
+                        <option value="4">4 Bintang</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label for="f-weapon">Weapon</label>
+                    <select id="f-weapon">
+                        <option value="all">All</option>
+                        <option value="sword">Sword</option>
+                        <option value="claymore">Claymore</option>
+                        <option value="polearm">Polearm</option>
+                        <option value="bow">Bow</option>
+                        <option value="catalyst">Catalyst</option>
+                    </select>
+                </div>
+                <div class="fg cari">
+                    <label for="f-cari">Search</label>
+                    <svg class="ikon-cari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+                    <input type="search" id="f-cari" placeholder="Search..." autocomplete="off">
+                </div>
+
+                <!-- Chip elemen (diisi lewat JavaScript) -->
+                <div class="chips" id="chips" role="group" aria-label="Filter elemen"></div>
+            </div>
+
+            <!-- Roster -->
+            <div class="panel">
+                <div class="grid" id="roster" aria-live="polite"></div>
+                <p class="kosong" id="kosong" hidden>Tidak ada karakter yang cocok dengan filter ini.</p>
+            </div>
+            <p class="jumlah" id="jumlah"></p>
+
+            <nav class="kembali" aria-label="Navigasi kembali">
+                <ul>
+                    <li><a href="index.html">Kembali</a></li>
+                </ul>
+            </nav>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 GameVerse. Semua hak dilindungi.</p>
+        <p>Genshin Impact dan seluruh karakternya adalah milik HoYoverse. Halaman ini dibuat sebagai fan page.</p>
+    </footer>
+
+    <script src="GameVerse.js" defer></script>
+    
+
+    <script>
+    /* ==========================================================
+       DATA KARAKTER
+       Format: [nama, elemen, senjata, bintang, baru? (1 = tampil tanda NEW)]
+       Ubah / tambah baris di sini kalau ada data yang kurang pas.
+       Gambar otomatis dicari di folder Genshin/ (contoh: Hu Tao -> Genshin/HuTao.jpg).
+       ========================================================== */
+    const KARAKTER = [
+        /* ----- Bintang 5 ----- */
+        ["Anastasya", "cryo", "bow", 5, 1],
+        ["Danica", "electro", "claymore", 5, 1],
+        ["Albedo", "geo", "sword", 5],
+        ["Alhaitham", "dendro", "sword", 5],
+        ["Aloy", "cryo", "bow", 5],
+        ["Arlecchino", "pyro", "polearm", 5],
+        ["Ayaka", "cryo", "sword", 5],
+        ["Ayato", "hydro", "sword", 5],
+        ["Baizhu", "dendro", "catalyst", 5],
+        ["Chasca", "anemo", "bow", 5],
+        ["Childe", "hydro", "bow", 5],
+        ["Chiori", "geo", "sword", 5],
+        ["Citlali", "cryo", "catalyst", 5],
+        ["Clorinde", "electro", "sword", 5],
+        ["Columbina", "hydro", "catalyst", 5],
+        ["Cyno", "electro", "polearm", 5],
+        ["Dehya", "pyro", "claymore", 5],
+        ["Diluc", "pyro", "claymore", 5],
+        ["Durin", "pyro", "sword", 5],
+        ["Emilie", "dendro", "polearm", 5],
+        ["Escoffier", "cryo", "polearm", 5],
+        ["Eula", "cryo", "claymore", 5],
+        ["Flins", "electro", "polearm", 5],
+        ["Furina", "hydro", "sword", 5],
+        ["Ganyu", "cryo", "bow", 5],
+        ["Hu Tao", "pyro", "polearm", 5],
+        ["Ineffa", "electro", "polearm", 5],
+        ["Itto", "geo", "claymore", 5],
+        ["Jean", "anemo", "sword", 5],
+        ["Kazuha", "anemo", "sword", 5],
+        ["Keqing", "electro", "sword", 5],
+        ["Kinich", "dendro", "claymore", 5],
+        ["Klee", "pyro", "catalyst", 5],
+        ["Kokomi", "hydro", "catalyst", 5],
+        ["Lauma", "dendro", "catalyst", 5],
+        ["Linnea", "geo", "polearm", 5],
+        ["Lohen", "cryo", "bow", 5],
+        ["Lyney", "pyro", "bow", 5],
+        ["Mavuika", "pyro", "claymore", 5],
+         ["Mitya", "electro", "sword", 5],
+        ["Mona", "hydro", "catalyst", 5],
+        ["Mualani", "hydro", "catalyst", 5],
+        ["Nahida", "dendro", "catalyst", 5],
+        ["Navia", "geo", "claymore", 5],
+        ["Nefer", "dendro", "catalyst", 5],
+        ["Neuvillette", "hydro", "catalyst", 5],
+        ["Nicole", "pyro", "catalyst", 5],
+        ["Nilou", "hydro", "sword", 5],
+        ["Odette", "cryo", "catalyst", 5],
+        ["Qiqi", "cryo", "sword", 5],
+        ["Raiden", "electro", "polearm", 5],
+        ["Sandrone", "cryo", "catalyst", 5],
+        ["Shenhe", "cryo", "polearm", 5],
+        ["Sigewinne", "hydro", "bow", 5],
+        ["Skirk", "cryo", "sword", 5],
+        ["Tighnari", "dendro", "bow", 5],
+        ["Traveler (Anemo)", "anemo", "sword", 5],
+        ["Traveler (Cryo)", "cryo", "sword", 5],
+        ["Traveler (Dendro)", "dendro", "sword", 5],
+        ["Traveler (Electro)", "electro", "sword", 5],
+        ["Traveler (Geo)", "geo", "sword", 5],
+        ["Traveler (Hydro)", "hydro", "sword", 5],
+        ["Traveler (Pyro)", "pyro", "sword", 5],
+        ["Valeriy", "electro", "catalyst", 5],
+        ["Varesa", "electro", "catalyst", 5],
+        ["Varka", "anemo", "claymore", 5],
+        ["Venti", "anemo", "bow", 5],
+        ["Vesna", "anemo", "catalyst", 5],
+        ["Vodyanitsa", "hydro", "catalyst", 5],
+        ["Wanderer", "anemo", "catalyst", 5],
+        ["Wriothesley", "cryo", "catalyst", 5],
+        ["Xianyun", "anemo", "catalyst", 5],
+        ["Xiao", "anemo", "polearm", 5],
+        ["Xilonen", "geo", "sword", 5],
+        ["Yae Miko", "electro", "catalyst", 5],
+        ["Yelan", "hydro", "bow", 5],
+        ["Yoimiya", "pyro", "bow", 5],
+        ["Yumemizuki Mizuki", "anemo", "catalyst", 5],
+        ["Zhongli", "geo", "polearm", 5],
+        ["Zibai", "geo", "sword", 5],
+        /* ----- Bintang 4 ----- */
+        ["Aino", "hydro", "claymore", 4],
+        ["Alyosha", "electro", "sword", 4],
+        ["Amber", "pyro", "bow", 4],
+        ["Barbara", "hydro", "catalyst", 4],
+        ["Beidou", "electro", "claymore", 4],
+        ["Bennett", "pyro", "sword", 4],
+        ["Candace", "hydro", "polearm", 4],
+        ["Charlotte", "cryo", "catalyst", 4],
+        ["Chevreuse", "pyro", "polearm", 4],
+        ["Chongyun", "cryo", "claymore", 4],
+        ["Collei", "dendro", "bow", 4],
+        ["Dahlia", "hydro", "sword", 4],
+        ["Diona", "cryo", "bow", 4],
+        ["Dori", "electro", "claymore", 4],
+        ["Faruzan", "anemo", "bow", 4],
+        ["Fischl", "electro", "bow", 4],
+        ["Freminet", "cryo", "claymore", 4],
+        ["Gaming", "pyro", "claymore", 4],
+        ["Gorou", "geo", "bow", 4],
+        ["Heizou", "anemo", "catalyst", 4],
+        ["Iansan", "electro", "polearm", 4],
+        ["Ifa", "anemo", "catalyst", 4],
+        ["Illuga", "geo", "polearm", 4],
+        ["Jahoda", "anemo", "bow", 4],
+        ["Kachina", "geo", "polearm", 4],
+        ["Kaeya", "cryo", "sword", 4],
+        ["Kaveh", "dendro", "claymore", 4],
+        ["Kirara", "dendro", "sword", 4],
+        ["Kuki Shinobu", "electro", "sword", 4],
+        ["Lan Yan", "anemo", "catalyst", 4],
+        ["Layla", "cryo", "sword", 4],
+        ["Lisa", "electro", "catalyst", 4],
+        ["Lynette", "anemo", "sword", 4],
+        ["Mika", "cryo", "polearm", 4],
+        ["Ningguang", "geo", "catalyst", 4],
+        ["Noelle", "geo", "claymore", 4],
+        ["Ororon", "electro", "bow", 4],
+        ["Prune", "anemo", "claymore", 4],
+        ["Razor", "electro", "claymore", 4],
+        ["Rosaria", "cryo", "polearm", 4],
+        ["Sara", "electro", "bow", 4],
+        ["Sayu", "anemo", "claymore", 4],
+        ["Sethos", "electro", "bow", 4],
+        ["Sucrose", "anemo", "catalyst", 4],
+        ["Thoma", "pyro", "polearm", 4],
+        ["Xiangling", "pyro", "polearm", 4],
+        ["Xingqiu", "hydro", "sword", 4],
+        ["Xinyan", "pyro", "claymore", 4],
+        ["Yanfei", "pyro", "catalyst", 4],
+        ["Yaoyao", "dendro", "polearm", 4],
+        ["Yun Jin", "geo", "polearm", 4]
+    ];
+
+    /* ==========================================================
+       DESKRIPSI SINGKAT (muncul di samping kursor)
+       Kunci = nama persis seperti di KARAKTER. Yang belum ada
+       otomatis memakai teks cadangan dari elemen dan senjatanya.
+       ========================================================== */
+    const TRAVELER_DESK = "Pengembara dari dunia lain yang mencari saudaranya di Teyvat. Bisa berganti ke beberapa elemen.";
+
+    const DESKRIPSI = {
+        "Danica": "kepala pelayan kerajaan Snezhnaya yang keluarganya sudah turun-temurun melayani keluarga kerajaan, dan ia dikenal sebagai tangan kanan Tsaritsa.",
+        "Anastasya": "Archon Cryo ketujuh sekaligus penguasa Snezhnaya dan pemimpin Fatui. Menguasai Cryo dan bertarung dengan busur.",
+        "Hu Tao": "Direktur ke-77 Wangsheng Funeral Parlor di Liyue. Meski jahil, ia serius dengan pekerjaannya dan mengorbankan sebagian HP demi serangan Pyro yang dahsyat.",
+        "Furina": "Hydro Archon yang selama berabad-abad bersinar di panggung pengadilan Fontaine. Memanggil Salon Member dan membangun Fanfare untuk menguatkan tim.",
+        "Columbina": "Mantan Harbinger Fatui ketiga berjuluk Damselette, kini dikenal sebagai Moon Maiden di Nod-Krai. Memperkuat reaksi Lunar dari luar arena.",
+        "Yae Miko": "Guuji Grand Narukami Shrine di Inazuma yang juga memimpin Yae Publishing House. Memasang Sesshou Sakura yang menyambar musuh dari luar arena.",
+        "Citlali": "Dukun dari suku Masters of the Night-Wind di Natlan yang akrab dipanggil nenek. Melindungi tim dengan perisai dan menurunkan resistansi musuh.",
+        "Mavuika": "Pyro Archon dan pemimpin Natlan yang dijuluki Natlan's Radiant Sun. Bertarung dengan claymore dan menunggang sepeda motor di tengah pertempuran.",
+        "Albedo": "Kepala Alkemis sekaligus Chief Alchemist Knights of Favonius yang memakai kristal Geo.",
+        "Alhaitham": "Scribe Akademiya Sumeru yang cerdas dan tenang, bertarung dengan pedang Dendro.",
+        "Aloy": "Pemburu dari dunia Horizon yang bertarung dengan busur Cryo.",
+        "Arlecchino": "Harbinger Fatui keempat dan pemimpin House of the Hearth. Menyerang dengan tombak Pyro.",
+        "Ayaka": "Putri klan Kamisato dari Inazuma yang anggun dan bertarung dengan pedang Cryo.",
+        "Ayato": "Kepala klan Kamisato yang tenang dan bertarung dengan pedang Hydro.",
+        "Baizhu": "Dokter Bubu Pharmacy di Liyue yang menyembuhkan tim dengan bantuan Changsheng ular kecilnya.",
+        "Childe": "Harbinger Fatui kesebelas, Tartaglia, yang gemar bertarung dengan busur Hydro.",
+        "Chiori": "Perancang busana jenius dari Fontaine yang piawai memainkan pedang Geo.",
+        "Clorinde": "Duelist terbaik Fontaine yang bertarung dengan pedang dan pistol Electro.",
+        "Cyno": "General Mahamatra dari Sumeru yang menjaga ketertiban dengan tombak Electro.",
+        "Dehya": "Tentara bayaran dari gurun Sumeru yang kuat dan bertarung dengan claymore Pyro.",
+        "Diluc": "Pemilik Dawn Winery di Mondstadt yang menjaga kota dari bayang-bayang dengan claymore Pyro.",
+        "Eula": "Kapten Pengintai Knights of Favonius yang bertarung dengan claymore Cryo.",
+        "Ganyu": "Sekretaris Yuehai Pavilion di Liyue yang menembak musuh dengan busur Cryo.",
+        "Itto": "Pemimpin Arataki Gang dari Inazuma, oni yang riang dengan claymore Geo.",
+        "Jean": "Pemimpin sementara Knights of Favonius yang bertarung dengan pedang Anemo.",
+        "Kazuha": "Samurai pengembara dari Inazuma yang mengendalikan angin dengan pedang Anemo.",
+        "Keqing": "Yuheng dari Liyue Qixing yang gesit bertarung dengan pedang Electro.",
+        "Klee": "Knight of Favonius paling muda yang suka melempar bom Pyro.",
+        "Kokomi": "Pendeta tertinggi Watatsumi Island yang menyembuhkan tim dengan Hydro.",
+        "Mona": "Astrolog Teyvat yang memanipulasi bintang dan air dengan catalyst Hydro.",
+        "Nahida": "Dendro Archon dari Sumeru, Lesser Lord Kusanali, yang bijak dan menguasai Dendro.",
+        "Navia": "Ketua Spina di Rosa dari Fontaine yang bertarung dengan claymore Geo.",
+        "Neuvillette": "Hakim Agung Fontaine yang menguasai kekuatan Hydro besar.",
+        "Nilou": "Penari dari Zubayr Theater di Sumeru yang bertarung dengan pedang Hydro.",
+        "Qiqi": "Apoteker zombi dari Bubu Pharmacy yang bertarung dengan pedang Cryo.",
+        "Raiden": "Electro Archon dari Inazuma, Raiden Shogun, yang menggunakan tombak Electro.",
+        "Shenhe": "Murid Cloud Retainer dari Liyue yang bertarung dengan tombak Cryo.",
+        "Sigewinne": "Perawat dan suster kepala Fortress of Meropide yang menyembuhkan dengan busur Hydro.",
+        "Tighnari": "Ranger Avidya Forest dari Sumeru yang menembak dengan busur Dendro.",
+        "Traveler (Anemo)": TRAVELER_DESK,
+        "Traveler (Cryo)": TRAVELER_DESK,
+        "Traveler (Dendro)": TRAVELER_DESK,
+        "Traveler (Electro)": TRAVELER_DESK,
+        "Traveler (Geo)": TRAVELER_DESK,
+        "Traveler (Hydro)": TRAVELER_DESK,
+        "Traveler (Pyro)": TRAVELER_DESK,
+        "Venti": "Anemo Archon yang menyamar sebagai penyair pengembara di Mondstadt dan bertarung dengan busur.",
+        "Wanderer": "Pengembara bebas dengan catalyst Anemo yang melayang di udara.",
+        "Wriothesley": "Duke Fortress of Meropide yang bertarung dengan sarung tangan Cryo.",
+        "Xianyun": "Cloud Retainer dari Liyue yang melayang di udara dengan catalyst Anemo.",
+        "Xiao": "Yaksha dari Liyue yang bertarung dengan tombak Anemo.",
+        "Xilonen": "Pandai besi dan musisi dari Natlan yang bertarung dengan pedang Geo.",
+        "Yelan": "Agen rahasia di Liyue yang menembak dengan busur Hydro.",
+        "Yoimiya": "Pembuat kembang api dari Inazuma yang menembak dengan busur Pyro.",
+        "Zhongli": "Konsultan Wangsheng Funeral Parlor sekaligus Geo Archon, Morax, dengan tombak Geo.",
+        "Amber": "Outrider Knights of Favonius yang menembak dengan busur Pyro.",
+        "Barbara": "Idola Mondstadt yang menyembuhkan teman-temannya dengan Hydro.",
+        "Beidou": "Kapten Crux Fleet dari Liyue yang bertarung dengan claymore Electro.",
+        "Bennett": "Petualang Mondstadt dengan pedang Pyro yang sial namun penuh semangat.",
+        "Candace": "Pelindung desa Aaru di Sumeru yang bertarung dengan tombak Hydro.",
+        "Chongyun": "Exorcist muda dari Liyue yang bertarung dengan claymore Cryo.",
+        "Collei": "Ranger muda dari Avidya Forest yang menembak dengan busur Dendro.",
+        "Diona": "Bartender Cat's Tail dari Mondstadt yang menembak dengan busur Cryo.",
+        "Dori": "Pedagang cerdik dari Sumeru yang bertarung bersama lampunya, Electro.",
+        "Faruzan": "Cendekiawan Akademiya yang dikenal ahli teknologi dan memakai busur Anemo.",
+        "Fischl": "Penembak berbusur Electro yang bertarung bersama gagaknya, Oz.",
+        "Gaming": "Penari singa dari Liyue yang gesit bertarung dengan claymore Pyro.",
+        "Gorou": "Jenderal pasukan perlawanan Watatsumi Island yang memakai busur Geo.",
+        "Heizou": "Detektif muda dari Inazuma yang bertarung dengan catalyst Anemo.",
+        "Kaeya": "Kapten Kavaleri Knights of Favonius yang bertarung dengan pedang Cryo.",
+        "Kaveh": "Arsitek jenius dari Sumeru yang bertarung dengan claymore Dendro.",
+        "Kirara": "Kucing pengantar barang Inazuma yang lincah dan bertarung dengan pedang Dendro.",
+        "Kuki Shinobu": "Wakil pemimpin Arataki Gang yang menggunakan pedang Electro.",
+        "Layla": "Astronom dari Akademiya Sumeru yang menjaga mimpi tim dengan pedang Cryo.",
+        "Lisa": "Pustakawan Knights of Favonius yang memakai catalyst Electro.",
+        "Lynette": "Pelayan asisten Lyney yang tenang dan bertarung dengan pedang Anemo.",
+        "Lyney": "Pesulap Grand Magic Spectacle dari Fontaine yang menembak dengan busur Pyro.",
+        "Mika": "Surveyor Knights of Favonius yang membantu tim dengan tombak Cryo.",
+        "Ningguang": "Tianquan dari Liyue Qixing yang bertarung dengan catalyst Geo.",
+        "Noelle": "Pelayan Knights of Favonius yang kuat dengan claymore Geo.",
+        "Razor": "Bocah serigala Mondstadt yang bertarung dengan claymore Electro.",
+        "Rosaria": "Biarawati Church of Favonius yang bertarung dengan tombak Cryo.",
+        "Sara": "Jenderal Tenryou Commission dari Inazuma yang menembak dengan busur Electro.",
+        "Sayu": "Ninja Shuumatsuban yang gemar tidur dan bertarung dengan claymore Anemo.",
+        "Sucrose": "Alkemis Mondstadt yang meneliti bio-alkemi dengan catalyst Anemo.",
+        "Thoma": "Pelayan dan penasihat Kamisato Clan yang memakai tombak Pyro.",
+        "Xiangling": "Koki andalan Wanmin Restaurant yang bertarung dengan tombak Pyro bersama Guoba.",
+        "Xingqiu": "Putra keluarga Feiyun Commerce Guild yang bertarung dengan pedang Hydro.",
+        "Xinyan": "Rockstar Liyue yang bertarung dengan claymore Pyro.",
+        "Yanfei": "Pengacara muda dari Liyue yang bertarung dengan catalyst Pyro.",
+        "Yaoyao": "Murid Cloud Retainer yang ceria dan membawa Yuegui, kelinci Dendro.",
+        "Yun Jin": "Penyanyi opera Liyue yang bertarung dengan tombak Geo."
+    };
+
+    const NAMA_ELEMEN = {
+        pyro: "Pyro", hydro: "Hydro", anemo: "Anemo", electro: "Electro",
+        dendro: "Dendro", cryo: "Cryo", geo: "Geo"
+    };
+
+    const NAMA_SENJATA = {
+        sword: "Sword", claymore: "Claymore", polearm: "Polearm", bow: "Bow", catalyst: "Catalyst"
+    };
+
+    const FRASA_SENJATA = {
+        sword: "pedang",
+        claymore: "claymore yang berat",
+        polearm: "tombak",
+        bow: "busur",
+        catalyst: "catalyst"
+    };
+
+    /* Ikon SVG elemen (untuk lencana) */
+    const IKON_ELEMEN = {
+        pyro:    '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>',
+        hydro:   '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c4 5 6.5 8 6.5 11.2a6.5 6.5 0 0 1-13 0C5.5 10.5 8 7.500 12 2.500z"/></svg>',
+        anemo:   '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 9h11a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h8"/></svg>',
+        electro: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2L5 14h6l-1 8 8.5-12h-6z"/></svg>',
+        dendro:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 9 4 20 4c0 10-5 16-16 16z"/><path fill="none" stroke="#2b3566" stroke-width="1.8" stroke-linecap="round" d="M5 19l9-9"/></svg>',
+        cryo:    '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8L20.2 7.2"/></svg>',
+        geo:     '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l8.5 10L12 22 3.500 12z"/><path fill="#2b3566" d="M12 7l4 5-4 5-4-5z"/></svg>'
+    };
+
+    function deskripsiKarakter(a) {
+        return DESKRIPSI[a[0]] ||
+            "Karakter bintang " + a[3] + " beratribut " + NAMA_ELEMEN[a[1]] + " yang bertarung dengan " + FRASA_SENJATA[a[2]] + ".";
+    }
+
+    function esc(t) {
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    const roster = document.getElementById("roster");
+    const kosong = document.getElementById("kosong");
+    const jumlah = document.getElementById("jumlah");
+    const fCari = document.getElementById("f-cari");
+    const fRarity = document.getElementById("f-rarity");
+    const fWeapon = document.getElementById("f-weapon");
+    const wadahChip = document.getElementById("chips");
+
+    let tampil = [];
+    let elemenAktif = "all";
+
+    /* ---------- Chip elemen dengan jumlah karakter ---------- */
+    Object.keys(NAMA_ELEMEN).forEach(e => {
+        const total = KARAKTER.filter(a => a[1] === e).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip " + e;
+        b.dataset.e = e;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="o"></span>' + NAMA_ELEMEN[e] + ' <span class="n">' + total + "</span>";
+        wadahChip.appendChild(b);
+    });
+
+    const tombolAcak = document.createElement("button");
+    tombolAcak.type = "button";
+    tombolAcak.className = "acak";
+    tombolAcak.textContent = "✦ Acak karakter";
+    wadahChip.appendChild(tombolAcak);
+
+    wadahChip.addEventListener("click", ev => {
+        const b = ev.target.closest(".chip");
+        if (!b) return;
+        elemenAktif = (elemenAktif === b.dataset.e) ? "all" : b.dataset.e;  /* klik lagi untuk mematikan */
+        wadahChip.querySelectorAll(".chip").forEach(x =>
+            x.setAttribute("aria-pressed", String(x.dataset.e === elemenAktif)));
+        tampilkan();
+    });
+
+    /* ---------- Kartu karakter ---------- */
+    function buatKartu(a, i) {
+        const [nama, elemen, senjata, bintang, baru] = a;
+        const file = nama.replace(/[^A-Za-z0-9]/g, "");
+        const n = esc(nama);
+        return `
+        <article class="char ${elemen} r${bintang}" style="--n:${Math.min(i, 30)}" data-i="${i}" tabindex="0" aria-label="${n}, ${NAMA_ELEMEN[elemen]}, ${NAMA_SENJATA[senjata]}, bintang ${bintang}">
+            <div class="ikon">
+                <div class="foto" data-inisial="${esc(nama.charAt(0))}">
+                    <img src="Genshin/${file}.jpg" alt="${n}, karakter ${NAMA_ELEMEN[elemen]} Genshin Impact" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <span class="lencana">${IKON_ELEMEN[elemen]}</span>
+            </div>
+            <h3 class="nama">${n}</h3>
+            ${baru ? '<span class="baru">NEW</span>' : ""}
+        </article>`;
+    }
+
+    function tampilkan() {
+        const q = fCari.value.trim().toLowerCase();
+        const r = fRarity.value, w = fWeapon.value;
+
+        const hasil = KARAKTER.filter(a =>
+            (elemenAktif === "all" || a[1] === elemenAktif) &&
+            (r === "all" || String(a[3]) === r) &&
+            (w === "all" || a[2] === w) &&
+            (q === "" || a[0].toLowerCase().includes(q))
+        );
+
+        tampil = hasil;
+        sembunyikanTip();
+        roster.innerHTML = hasil.map(buatKartu).join("");
+        kosong.hidden = hasil.length > 0;
+        jumlah.textContent = "Menampilkan " + hasil.length + " dari " + KARAKTER.length + " karakter";
+        tombolAcak.disabled = hasil.length === 0;
+    }
+
+    /* ---------- Tombol acak: sorot satu karakter dari hasil filter ---------- */
+    tombolAcak.addEventListener("click", () => {
+        if (!tampil.length) return;
+        const i = Math.floor(Math.random() * tampil.length);
+        const kartu = roster.querySelector('.char[data-i="' + i + '"]');
+        if (!kartu) return;
+        roster.querySelectorAll(".sorot").forEach(x => x.classList.remove("sorot"));
+        kartu.scrollIntoView({ behavior: "smooth", block: "center" });
+        kartu.classList.add("sorot");
+        jumlah.textContent = "Pilihan acak: " + tampil[i][0] + " (" + NAMA_ELEMEN[tampil[i][1]] + ", " + NAMA_SENJATA[tampil[i][2]] + ")";
+        setTimeout(() => kartu.classList.remove("sorot"), 3200);
+    });
+
+    /* ---------- Tooltip deskripsi di samping kursor ---------- */
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+
+    function tampilkanTip(kartu) {
+        const a = tampil[Number(kartu.dataset.i)];
+        if (!a) return;
+        tip.className = "tip tampil " + a[1];
+        tip.innerHTML =
+            "<h4>" + esc(a[0]) + "</h4>" +
+            '<div class="bt b' + a[3] + '">' + "★".repeat(a[3]) + "</div>" +
+            '<div class="meta"><span>' + NAMA_ELEMEN[a[1]] + "</span><span>" + NAMA_SENJATA[a[2]] + "</span></div>" +
+            "<p>" + esc(deskripsiKarakter(a)) + "</p>";
+    }
+
+    function geserTip(x, y) {
+        const g = 18, w = tip.offsetWidth, h = tip.offsetHeight;
+        let l = x + g, t = y + g;
+        if (l + w > window.innerWidth - 8) l = x - g - w;   /* balik ke kiri kursor kalau mentok */
+        if (t + h > window.innerHeight - 8) t = y - g - h;  /* balik ke atas kursor kalau mentok */
+        tip.style.left = Math.max(8, l) + "px";
+        tip.style.top = Math.max(8, t) + "px";
+    }
+
+    function sembunyikanTip() {
+        tip.classList.remove("tampil");
+    }
+
+    roster.addEventListener("pointerover", e => {
+        const k = e.target.closest(".char");
+        if (!k) return;
+        tampilkanTip(k);
+        geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointermove", e => {
+        if (e.target.closest(".char") && tip.classList.contains("tampil")) geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointerout", e => {
+        if (e.pointerType === "touch") return;  /* di layar sentuh, tooltip hilang saat ketuk di luar kartu */
+        const k = e.target.closest(".char");
+        if (k && !k.contains(e.relatedTarget)) sembunyikanTip();
+    });
+
+    /* Dukungan keyboard (Tab) */
+    roster.addEventListener("focusin", e => {
+        const k = e.target.closest(".char");
+        if (!k || !k.matches(":focus-visible")) return;
+        tampilkanTip(k);
+        const r = k.getBoundingClientRect();
+        geserTip(r.right - 24, r.top + 24);
+    });
+    roster.addEventListener("focusout", sembunyikanTip);
+
+    document.addEventListener("pointerdown", e => {
+        if (!e.target.closest(".char")) sembunyikanTip();
+    });
+    window.addEventListener("scroll", sembunyikanTip, { passive: true });
+
+    [fRarity, fWeapon].forEach(el => el.addEventListener("change", tampilkan));
+    fCari.addEventListener("input", tampilkan);
+    tampilkan();
+    </script>
+</body>
+</html>

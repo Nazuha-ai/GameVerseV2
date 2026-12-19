@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saran</title>
+    <link rel="stylesheet" href="saran.css">
+</head>
+<body data-page="saran">
+     <!-- Latar: gambar Blackshore + cahaya, kabut, riak air, dan partikel -->
+    <div class="dunia" aria-hidden="true">
+        <div class="langit">
+            <span class="pijar"></span>
+            <span class="sinar"></span>
+        </div>
+        <div class="kabut"></div>
+        <div class="riak"></div>
+        <div class="partikel">
+            <i style="--x:5%;  --u:4px; --d:18s; --t:-2s;  --w:#ffe9b0;"></i>
+            <i style="--x:12%; --u:6px; --d:24s; --t:-14s; --w:#ffc2ea;"></i>
+            <i style="--x:19%; --u:3px; --d:15s; --t:-7s;  --w:#ffffff;"></i>
+            <i style="--x:27%; --u:5px; --d:21s; --t:-18s; --w:#d9c6ff;"></i>
+            <i style="--x:35%; --u:4px; --d:17s; --t:-4s;  --w:#ffe9b0;"></i>
+            <i style="--x:43%; --u:7px; --d:26s; --t:-11s; --w:#ffc2ea;"></i>
+            <i style="--x:52%; --u:3px; --d:16s; --t:-9s;  --w:#ffffff;"></i>
+            <i style="--x:60%; --u:5px; --d:22s; --t:-16s; --w:#d9c6ff;"></i>
+            <i style="--x:67%; --u:4px; --d:19s; --t:-5s;  --w:#ffe9b0;"></i>
+            <i style="--x:74%; --u:6px; --d:25s; --t:-20s; --w:#ffc2ea;"></i>
+            <i style="--x:81%; --u:3px; --d:14s; --t:-8s;  --w:#ffffff;"></i>
+            <i style="--x:88%; --u:5px; --d:20s; --t:-13s; --w:#d9c6ff;"></i>
+            <i style="--x:94%; --u:4px; --d:23s; --t:-3s;  --w:#ffe9b0;"></i>
+            <i style="--x:48%; --u:3px; --d:13s; --t:-6s;  --w:#ffc2ea;"></i>
+        </div>
+    </div>
+    <header>
+        <div class="header-content">
+            <h1>Saran</h1>
+            <p>Bagikan ide dan saranmu untuk meningkatkan pengalaman bermain kami!</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="form-saran">
+            <h2>Kirim Saran</h2>
+            <form action="#" method="post">
+                <label for="nama">Nama:</label>
+                <input type="text" id="nama" name="nama" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="saran">Saran:</label>
+                <textarea id="saran" name="saran" rows="5" required></textarea>
+
+                <button type="submit">Kirim Saran</button>
+            </form>
+        </section>
+    </main>
+
+     <nav aria-label="Navigasi Kembali">
+            <ul>
+                <li><a href="index.html">Kembali</a></li>
+            </ul>
+        </nav>
+
+    <footer>
+        <p>&copy; 2026 GameVerse. All rights reserved.</p>
+    </footer>
+    <script src="GameVerse.js" defer></script>
+</body>
+</html>

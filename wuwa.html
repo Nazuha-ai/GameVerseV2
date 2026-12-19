@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar lengkap 62 Resonator Wuthering Waves. Filter berdasarkan elemen, kelangkaan, tipe senjata, atau cari nama karakter.">
+    <meta name="theme-color" content="#0e0828">
+    <title>Wuthering Waves | GameVerse</title>
+
+    <!-- Font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="wuwa.css">
+</head>
+<body data-page="wuwa">
+    <!-- Latar: gambar Blackshore + cahaya, kabut, riak air, dan partikel -->
+    <div class="dunia" aria-hidden="true">
+        <div class="langit">
+            <span class="pijar"></span>
+            <span class="sinar"></span>
+        </div>
+        <div class="kabut"></div>
+        <div class="riak"></div>
+        <div class="partikel">
+            <i style="--x:5%;  --u:4px; --d:18s; --t:-2s;  --w:#ffe9b0;"></i>
+            <i style="--x:12%; --u:6px; --d:24s; --t:-14s; --w:#ffc2ea;"></i>
+            <i style="--x:19%; --u:3px; --d:15s; --t:-7s;  --w:#ffffff;"></i>
+            <i style="--x:27%; --u:5px; --d:21s; --t:-18s; --w:#d9c6ff;"></i>
+            <i style="--x:35%; --u:4px; --d:17s; --t:-4s;  --w:#ffe9b0;"></i>
+            <i style="--x:43%; --u:7px; --d:26s; --t:-11s; --w:#ffc2ea;"></i>
+            <i style="--x:52%; --u:3px; --d:16s; --t:-9s;  --w:#ffffff;"></i>
+            <i style="--x:60%; --u:5px; --d:22s; --t:-16s; --w:#d9c6ff;"></i>
+            <i style="--x:67%; --u:4px; --d:19s; --t:-5s;  --w:#ffe9b0;"></i>
+            <i style="--x:74%; --u:6px; --d:25s; --t:-20s; --w:#ffc2ea;"></i>
+            <i style="--x:81%; --u:3px; --d:14s; --t:-8s;  --w:#ffffff;"></i>
+            <i style="--x:88%; --u:5px; --d:20s; --t:-13s; --w:#d9c6ff;"></i>
+            <i style="--x:94%; --u:4px; --d:23s; --t:-3s;  --w:#ffe9b0;"></i>
+            <i style="--x:48%; --u:3px; --d:13s; --t:-6s;  --w:#ffc2ea;"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <span class="label">✦ Koleksi Resonator</span>
+        <h1>Wuthering Waves</h1>
+
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">← Daftar Game</a></li>
+                <li><a href="#resonator">Resonator</a></li>
+                <li><a href="saran.html">Saran</a></li>
+            </ul>
+        </nav>
+
+        <p class="pengantar">Wuthering Waves adalah game open-world action RPG gratis buatan Kuro Games. Karakter yang bisa dimainkan disebut Resonator, dan masing-masing memiliki satu dari enam elemen (Glacio, Fusion, Electro, Aero, Spectro, Havoc) serta satu dari lima jenis senjata. Gunakan filter di bawah untuk menemukan Resonator yang kamu cari.</p>
+    </header>
+
+    <main>
+        <section id="resonator" aria-labelledby="judul-resonator">
+            <h2 class="judul-seksi" id="judul-resonator">Daftar Resonator</h2>
+            <p class="subjudul">Arahkan kursor ke karakter untuk melihat deskripsi singkatnya.</p>
+
+            <!-- Filter -->
+            <div class="filter">
+                <div class="fg cari">
+                    <label for="f-cari">Cari</label>
+                    <input type="search" id="f-cari" placeholder="Masukkan nama" autocomplete="off">
+                </div>
+                <div class="fg">
+                    <span class="lbl" id="lbl-elemen">Elemen</span>
+                    <div class="elemen-btn" id="f-elemen" role="group" aria-labelledby="lbl-elemen"></div>
+                </div>
+                <div class="fg">
+                    <label for="f-rarity">Kelangkaan</label>
+                    <select id="f-rarity">
+                        <option value="all">Semua</option>
+                        <option value="5">5 Bintang</option>
+                        <option value="4">4 Bintang</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label for="f-senjata">Tipe Senjata</label>
+                    <select id="f-senjata">
+                        <option value="all">Apa saja</option>
+                        <option value="broadblade">Broadblade</option>
+                        <option value="sword">Sword</option>
+                        <option value="pistols">Pistols</option>
+                        <option value="gauntlets">Gauntlets</option>
+                        <option value="rectifier">Rectifier</option>
+                    </select>
+                </div>
+            </div>
+
+            <p class="jumlah" id="jumlah"></p>
+
+            <!-- Roster -->
+            <div class="grid" id="roster" aria-live="polite"></div>
+            <p class="kosong" id="kosong" hidden>Tidak ada Resonator yang cocok dengan filter ini.</p>
+        </section>
+    </main>
+
+    <nav aria-label="Navigasi Kembali">
+        <ul>
+            <li><a href="index.html">Kembali</a></li>
+        </ul>
+    </nav>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 GameVerse. Semua hak dilindungi.</p>
+        <p>Wuthering Waves dan seluruh karakternya adalah milik Kuro Games. Halaman ini dibuat sebagai fan page.</p>
+    </footer>
+
+    <script src="GameVerse.js" defer></script>
+    
+    <script>
+    /* ==========================================================
+       DATA RESONATOR
+       Format: [nama tampil, elemen, senjata, bintang, file gambar (opsional)]
+       Ubah / tambah baris di sini kalau ada data yang kurang pas.
+       Gambar otomatis dicari di folder Wuwa/ (contoh: Wuwa/Xiangli Yao -> Wuwa/XiangliYao.jpg).
+       ========================================================== */
+    const RESONATOR = [
+        ["Sanhua", "glacio", "sword", 4],
+        ["Baizhi", "glacio", "rectifier", 4],
+        ["Lingyang", "glacio", "gauntlets", 5],
+        ["Zhezhi", "glacio", "rectifier", 5],
+        ["Youhu", "glacio", "rectifier", 4],
+        ["Carlotta", "glacio", "pistols", 5],
+        ["Lucilla", "glacio", "rectifier", 5],
+        ["Hiyuki", "glacio", "sword", 5],
+        ["Suisui", "glacio", "rectifier", 5],
+        ["Chixia", "fusion", "pistols", 4],
+        ["Encore", "fusion", "rectifier", 5],
+        ["Mortefi", "fusion", "pistols", 4],
+        ["Changli", "fusion", "sword", 5],
+        ["Brant", "fusion", "sword", 5],
+        ["Lupa", "fusion", "broadblade", 5],
+        ["Galbrena", "fusion", "pistols", 5],
+        ["Mornye", "fusion", "broadblade", 5],
+        ["Aemeath", "fusion", "sword", 5],
+        ["Denia", "fusion", "rectifier", 5],
+        ["Jingran", "fusion", "sword", 5],
+        ["Calcharo", "electro", "broadblade", 5],
+        ["Yinlin", "electro", "rectifier", 5],
+        ["Yuanwu", "electro", "gauntlets", 4],
+        ["Xiangli Yao", "electro", "gauntlets", 5],
+        ["Lumi", "electro", "broadblade", 4],
+        ["Augusta", "electro", "broadblade", 5],
+        ["Buling", "electro", "rectifier", 4],
+        ["Rebecca", "electro", "pistols", 5],
+        ["Rover (Electro)", "electro", "sword", 5, "RoverElectro"],
+        ["Rover (Electro)", "electro", "sword", 5, "RoverElectro2"],
+        ["Hsin", "electro", "rectifier", 5],
+        ["Suoming", "electro", "sword", 5],
+        ["Yangyang", "aero", "sword", 4],
+        ["Aalto", "aero", "pistols", 4],
+        ["Jiyan", "aero", "broadblade", 5],
+        ["Jianxin", "aero", "gauntlets", 5],
+        ["Ciaccona", "aero", "pistols", 5],
+        ["Rover (Aero)", "aero", "sword", 5, "RoverAero"],
+        ["Cartethyia", "aero", "sword", 5],
+        ["Iuno", "aero", "gauntlets", 5],
+        ["Qiuyuan", "aero", "sword", 5],
+        ["Sigrika", "aero", "gauntlets", 5],
+        ["Qingxiao", "aero", "broadblade", 5],
+        ["Verina", "spectro", "rectifier", 5],
+        ["Rover (Spectro)", "spectro", "sword", 5, "RoverSpectro"],
+        ["Jinhsi", "spectro", "broadblade", 5],
+        ["Shorekeeper", "spectro", "rectifier", 5],
+        ["Phoebe", "spectro", "rectifier", 5],
+        ["Zani", "spectro", "gauntlets", 5],
+        ["Lynae", "spectro", "pistols", 5],
+        ["Luuk Herssen", "spectro", "gauntlets", 5],
+        ["Lucy", "spectro", "pistols", 5],
+        ["Lily", "spectro", "pistols", 5],
+        ["Taoqi", "havoc", "broadblade", 4],
+        ["Danjin", "havoc", "sword", 4],
+        ["Camellya", "havoc", "sword", 5],
+        ["Rover (Havoc)", "havoc", "sword", 5, "RoverHavoc"],
+        ["Roccia", "havoc", "gauntlets", 5],
+        ["Cantarella", "havoc", "rectifier", 5],
+        ["Phrolova", "havoc", "rectifier", 5],
+        ["Chisa", "havoc", "broadblade", 5],
+        ["Yangyang: Xuanling", "havoc", "sword", 5]
+    ];
+
+    /* ==========================================================
+       DESKRIPSI SINGKAT (muncul di samping kursor)
+       Kunci = nama persis seperti di RESONATOR. Yang belum ada
+       otomatis memakai teks cadangan dari elemen dan senjatanya.
+       ========================================================== */
+    const ROVER_DESK = "Protagonis Wuthering Waves, seorang Resonator yang bisa beralih ke beberapa elemen.";
+
+    const DESKRIPSI = {
+        "Baizhi": "Dokter dari Jinzhou yang menyembuhkan tim dengan kekuatan Glacio.",
+        "Lingyang": "Penari singa dari Jinzhou yang bertarung dengan gauntlet Glacio.",
+        "Zhezhi": "Seniman dari Jinzhou yang melukis serangannya dengan kekuatan Glacio.",
+        "Hiyuki": "Anggota Special Response Force Lahai-Roi yang memadatkan es menjadi tiga bilah pedang dan menumpuk Glacio Chafe pada musuh.",
+        "Suisui": "Direktur Zhaoming Commerce Guild yang menyembuhkan tim dan memberi buff dengan kipas lipatnya.",
+        "Chixia": "Petugas patroli Jinzhou yang menembakkan dua pistol Fusion dengan lincah.",
+        "Encore": "Gadis ceria yang bertarung bersama boneka Cosmos dan membakar musuh dengan Fusion.",
+        "Changli": "Ahli strategi Jinzhou yang cerdik dan menyerang dengan api Fusion.",
+        "Brant": "Kapten kapal dari Rinascita yang bertarung dengan pedang Fusion.",
+        "Calcharo": "Mantan anggota Black Shores yang dijuluki Ghost, bertarung dengan pedang besar Electro.",
+        "Yinlin": "Inspektur Jinzhou Patrol yang mengendalikan Marionette dengan kekuatan Electro.",
+        "Xiangli Yao": "Panglima Jinzhou Patrol yang bertarung dengan gauntlet Electro.",
+        "Rover (Electro)": ROVER_DESK,
+        "Rover (Aero)": ROVER_DESK,
+        "Rover (Spectro)": ROVER_DESK,
+        "Rover (Havoc)": ROVER_DESK,
+        "Hsin": "Sentinel Mengzhou yang dijuluki Moon Fox dan Sentinel pertama yang bisa dimainkan. Berganti antara bentuk Answering dan Illumining.",
+        "Suoming": "Pendiri Ten Seals Covenant dari Mengzhou yang dikenal sebagai Seal Master. Menyerang sekaligus memperkuat tim lewat mekanik Unison.",
+        "Jiyan": "Jenderal Midnight Rangers yang bertarung dengan tombak Aero.",
+        "Verina": "Botanis yang menyembuhkan dan memperkuat tim dengan cahaya Spectro.",
+        "Jinhsi": "Magistrat Jinzhou yang bertarung dengan senjata besar Spectro.",
+        "Shorekeeper": "Penjaga Black Shores yang menyembuhkan dan memperkuat tim dengan Spectro.",
+        "Lynae": "Murid Startorch Academy yang penuh energi. Dengan pistolnya ia mengubah cahaya menjadi warna apa pun untuk memperkuat rekan satu tim.",
+        "Taoqi": "Pelindung tangguh yang menahan serangan dan melindungi tim dengan kekuatan Havoc.",
+        "Danjin": "Pengguna pedang Havoc yang mengorbankan HP-nya sendiri untuk menambah damage.",
+        "Chisa": "Murid Startorch Academy yang bertarung dengan gunting raksasa. Ia melihat kelemahan musuh sebagai benang dan mendukung tim Negative Status."
+    };
+
+    const NAMA_ELEMEN = {
+        glacio: "Glacio", fusion: "Fusion", electro: "Electro",
+        aero: "Aero", spectro: "Spectro", havoc: "Havoc"
+    };
+
+    const NAMA_SENJATA = {
+        broadblade: "Broadblade", sword: "Sword", pistols: "Pistols",
+        gauntlets: "Gauntlets", rectifier: "Rectifier"
+    };
+
+    const FRASA_SENJATA = {
+        broadblade: "dengan pedang besar yang berat",
+        sword: "dengan pedang yang lincah",
+        pistols: "dengan sepasang pistol",
+        gauntlets: "dengan sarung tangan tempur",
+        rectifier: "dengan Rectifier yang memanipulasi energi"
+    };
+
+    /* Ikon SVG elemen */
+    const IKON_ELEMEN = {
+        glacio:  '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8L20.2 7.2"/></svg>',
+        fusion:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>',
+        electro: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 3l9 16H3z"/><circle cx="12" cy="14" r="2.2" fill="currentColor"/></svg>',
+        aero:    '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 9h11a3 3 0 1 0-3-3M3 15h14a3 3 0 1 1-3 3M3 12h8"/></svg>',
+        spectro: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>',
+        havoc:   '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>'
+    };
+
+    /* Ikon SVG senjata */
+    const IKON_SENJATA = {
+        broadblade: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 3l1.2 6.4-8.6 8.6-4.6-4.6z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M8.5 14.5L4 20"/></svg>',
+        sword:      '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M20 4L10 14M7 11l6 6M9 15l-4 4"/></svg>',
+        pistols:    '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h15v4.5h-5.5L11.5 18H7.5l1-5.5H3z"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M18 10h3"/></svg>',
+        gauntlets:  '<svg viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="9" rx="3" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M8.5 10V6.5M12 10V5M15.5 10V6.5"/></svg>',
+        rectifier:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>'
+    };
+
+    function deskripsiResonator(a) {
+        return DESKRIPSI[a[0]] ||
+            "Resonator bintang " + a[3] + " beratribut " + NAMA_ELEMEN[a[1]] + " yang bertarung " + FRASA_SENJATA[a[2]] + ".";
+    }
+
+    function esc(t) {
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    const roster = document.getElementById("roster");
+    const kosong = document.getElementById("kosong");
+    const jumlah = document.getElementById("jumlah");
+    const fCari = document.getElementById("f-cari");
+    const fRarity = document.getElementById("f-rarity");
+    const fSenjata = document.getElementById("f-senjata");
+    const wadahElemen = document.getElementById("f-elemen");
+
+    let tampil = [];
+    let elemenAktif = "all";
+
+    /* ---------- Tombol filter elemen ---------- */
+    Object.keys(NAMA_ELEMEN).forEach(e => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "eb " + e;
+        b.dataset.e = e;
+        b.title = NAMA_ELEMEN[e];
+        b.setAttribute("aria-label", "Elemen " + NAMA_ELEMEN[e]);
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = IKON_ELEMEN[e];
+        wadahElemen.appendChild(b);
+    });
+
+    wadahElemen.addEventListener("click", ev => {
+        const b = ev.target.closest(".eb");
+        if (!b) return;
+        elemenAktif = (elemenAktif === b.dataset.e) ? "all" : b.dataset.e;  /* klik lagi untuk mematikan */
+        wadahElemen.querySelectorAll(".eb").forEach(x =>
+            x.setAttribute("aria-pressed", String(x.dataset.e === elemenAktif)));
+        tampilkan();
+    });
+
+    /* ---------- Kartu karakter ---------- */
+    function buatKartu(a, i) {
+        const [nama, elemen, senjata, bintang, berkas] = a;
+        const file = berkas || nama.replace(/[^A-Za-z0-9]/g, "");
+        const n = esc(nama);
+        return `
+        <article class="char ${elemen} s${bintang}" style="--n:${Math.min(i, 24)}" data-i="${i}" tabindex="0" aria-label="${n}, ${NAMA_ELEMEN[elemen]}, ${NAMA_SENJATA[senjata]}, bintang ${bintang}">
+            <span class="lencana el">${IKON_ELEMEN[elemen]}</span>
+            <span class="lencana sn">${IKON_SENJATA[senjata]}</span>
+            <div class="foto" data-inisial="${esc(nama.charAt(0))}">
+                <img src="Wuwa/${file}.jpg" alt="${n}, Resonator ${NAMA_ELEMEN[elemen]} Wuthering Waves" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <h3 class="nama">${n}</h3>
+            <div class="bintang" aria-hidden="true">${"★".repeat(bintang)}</div>
+        </article>`;
+    }
+
+    function tampilkan() {
+        const q = fCari.value.trim().toLowerCase();
+        const r = fRarity.value, s = fSenjata.value;
+
+        const hasil = RESONATOR.filter(a =>
+            (elemenAktif === "all" || a[1] === elemenAktif) &&
+            (r === "all" || String(a[3]) === r) &&
+            (s === "all" || a[2] === s) &&
+            (q === "" || a[0].toLowerCase().includes(q))
+        );
+
+        tampil = hasil;
+        sembunyikanTip();
+        roster.innerHTML = hasil.map(buatKartu).join("");
+        kosong.hidden = hasil.length > 0;
+        jumlah.textContent = "Menampilkan " + hasil.length + " dari " + RESONATOR.length + " karakter";
+    }
+
+    /* ---------- Tooltip deskripsi di samping kursor ---------- */
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+
+    function tampilkanTip(kartu) {
+        const a = tampil[Number(kartu.dataset.i)];
+        if (!a) return;
+        tip.className = "tip tampil " + a[1];
+        tip.innerHTML =
+            "<h4>" + esc(a[0]) + "</h4>" +
+            '<div class="meta"><span>' + NAMA_ELEMEN[a[1]] + "</span><span>" + NAMA_SENJATA[a[2]] +
+            '</span><span class="bt">★ ' + a[3] + "</span></div>" +
+            "<p>" + esc(deskripsiResonator(a)) + "</p>";
+    }
+
+    function geserTip(x, y) {
+        const g = 18, w = tip.offsetWidth, h = tip.offsetHeight;
+        let l = x + g, t = y + g;
+        if (l + w > window.innerWidth - 8) l = x - g - w;   /* balik ke kiri kursor kalau mentok */
+        if (t + h > window.innerHeight - 8) t = y - g - h;  /* balik ke atas kursor kalau mentok */
+        tip.style.left = Math.max(8, l) + "px";
+        tip.style.top = Math.max(8, t) + "px";
+    }
+
+    function sembunyikanTip() {
+        tip.classList.remove("tampil");
+    }
+
+    roster.addEventListener("pointerover", e => {
+        const k = e.target.closest(".char");
+        if (!k) return;
+        tampilkanTip(k);
+        geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointermove", e => {
+        if (e.target.closest(".char") && tip.classList.contains("tampil")) geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointerout", e => {
+        if (e.pointerType === "touch") return;  /* di layar sentuh, tooltip hilang saat ketuk di luar kartu */
+        const k = e.target.closest(".char");
+        if (k && !k.contains(e.relatedTarget)) sembunyikanTip();
+    });
+
+    /* Dukungan keyboard (Tab) */
+    roster.addEventListener("focusin", e => {
+        const k = e.target.closest(".char");
+        if (!k || !k.matches(":focus-visible")) return;
+        tampilkanTip(k);
+        const r = k.getBoundingClientRect();
+        geserTip(r.right - 24, r.top + 24);
+    });
+    roster.addEventListener("focusout", sembunyikanTip);
+
+    document.addEventListener("pointerdown", e => {
+        if (!e.target.closest(".char")) sembunyikanTip();
+    });
+    window.addEventListener("scroll", sembunyikanTip, { passive: true });
+
+    [fRarity, fSenjata].forEach(el => el.addEventListener("change", tampilkan));
+    fCari.addEventListener("input", tampilkan);
+    tampilkan();
+    </script>
+</body>
+</html>

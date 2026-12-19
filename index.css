@@ -1,0 +1,600 @@
+/* ==========================================================
+   GameVerse - index.css (halaman utama)
+   Semua animasi (keyframes dan transition) sama seperti aslinya.
+   ========================================================== */
+
+/* ---------- Variabel (satu tempat untuk semua warna & ukuran) ---------- */
+:root {
+    color-scheme: dark;
+
+    --ink: #170f3a;
+    --kartu: #1b1245;
+    --panel: rgba(23, 15, 58, 0.72);
+    --panel-light: #33237a;
+    --paper: #fff3d6;
+    --muted: #b9afe0;
+
+    --emas-pucat: #ffe9a3;
+    --emas: #ffc93c;
+    --ambar: #ff8a3d;
+    --mawar: #ff4f8b;
+    --anggur: #8b3dff;
+    --malam: #0A0617;
+
+    --gradasi-emas: linear-gradient(90deg, var(--emas-pucat), var(--emas), var(--ambar), var(--mawar), var(--ambar), var(--emas));
+
+    --card-w: 240px; /* lebar kartu game */
+    --card-h: 500px; /* tinggi kartu game */
+}
+
+/* ---------- Reset dasar ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+::selection {
+    color: var(--ink);
+    background: var(--emas);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* header, main, footer tersusun ke bawah */
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: #fff;
+    background-color: #0A0617;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(157, 0, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(0, 224, 255, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 0, 76, 0.25), transparent 45%);
+    background-size: 150% 150%;
+    animation: latar 12s ease-in-out infinite alternate;
+}
+
+/* ---------- Header ---------- */
+header {
+    position: relative;
+    isolation: isolate; /* supaya z-index: -1 pada ::before tidak tenggelam di belakang halaman */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 20px 10px;
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0 10%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 25% 40%, rgba(255, 79, 139, 0.38), transparent 45%),
+        radial-gradient(circle at 75% 60%, rgba(255, 138, 61, 0.32), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(139, 61, 255, 0.28), transparent 55%);
+    filter: blur(30px);
+    animation: aurora 9s ease-in-out infinite alternate;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.highlight {
+    display: inline-block;
+    margin-bottom: 1.1rem;
+    padding: 0.35rem 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--emas-pucat);
+    background: rgba(255, 201, 60, 0.12);
+    border: 1px solid rgba(255, 201, 60, 0.45);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+header h1 {
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background:
+        linear-gradient(110deg, transparent 42%, #fff 50%, transparent 58%),
+        var(--gradasi-emas);
+    background-size: 250% auto, 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+        ketik-rapat 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both,
+        kilau 5s ease-in-out infinite alternate,
+        melayang 4s ease-in-out 1.5s infinite;
+}
+
+header h1::after {
+    content: "";
+    display: block;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: var(--gradasi-emas);
+    background-size: 300% auto;
+    transform-origin: center;
+    animation:
+        garis 1s ease-out 0.8s both,
+        warna 6s ease-in-out infinite alternate,
+        denyut 2s ease-in-out 1.8s infinite;
+}
+
+/* ---------- Paragraf header: kotak sudut terpotong ---------- */
+header p {
+    --potong: 18px; /* ukuran sudut yang dipotong */
+    --bentuk: polygon(
+        var(--potong) 0, calc(100% - var(--potong)) 0,
+        100% var(--potong), 100% calc(100% - var(--potong)),
+        calc(100% - var(--potong)) 100%, var(--potong) 100%,
+        0 calc(100% - var(--potong)), 0 var(--potong)
+    );
+
+    position: relative;
+    isolation: isolate;
+    max-width: 740px;
+    margin: 18px auto 0;
+    padding: 18px 38px;
+    font-size: 15px;
+    line-height: 1.75;
+    text-align: center;
+    color: var(--paper);
+    clip-path: var(--bentuk);
+    backdrop-filter: blur(8px);
+    transition: scale 0.3s, color 0.3s;
+    animation: muncul 1.2s ease-out 0.5s both;
+}
+
+/* Lapisan 1: bingkai gradasi */
+header p::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    clip-path: var(--bentuk);
+    background: linear-gradient(120deg, var(--emas-pucat), var(--emas), var(--ambar), var(--mawar), var(--anggur), var(--emas));
+    background-size: 300% 100%;
+    animation: cahaya 4s ease-in-out 1.7s infinite alternate;
+}
+
+/* Lapisan 2: isi kotak, lebih kecil 2px sehingga menyisakan bingkai */
+header p::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+    clip-path: polygon(
+        calc(var(--potong) - 1px) 0, calc(100% - var(--potong) + 1px) 0,
+        100% calc(var(--potong) - 1px), 100% calc(100% - var(--potong) + 1px),
+        calc(100% - var(--potong) + 1px) 100%, calc(var(--potong) - 1px) 100%,
+        0 calc(100% - var(--potong) + 1px), 0 calc(var(--potong) - 1px)
+    );
+    background:
+        radial-gradient(circle at 12% 0%, rgba(255, 201, 60, 0.18), transparent 50%),
+        rgba(23, 15, 58, 0.88);
+}
+
+header p:hover {
+    scale: 1.04;
+    color: #fff;
+}
+
+header p:hover::before {
+    animation-duration: 1.5s; /* bingkai bergerak lebih cepat saat di-hover */
+}
+
+/* Tagline: kotak lebih ramping dengan teks emas */
+header .tagline {
+    max-width: 580px;
+    padding: 12px 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--emas);
+}
+
+.header-content strong {
+    color: var(--emas-pucat);
+}
+
+.dunia {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--malam);
+}
+
+/* Gambar latar: zoom dan geser pelan, seperti kamera yang bergerak */
+.langit {
+    position: absolute;
+    inset: -4%;
+    background:
+        linear-gradient(180deg, rgba(14, 8, 40, 0.55) 0%, rgba(14, 8, 40, 0.3) 40%, rgba(14, 8, 40, 0.78) 100%),
+        url("Game/Golden.jpg") center / cover no-repeat;
+    animation: zoom-pelan 36s ease-in-out infinite alternate;
+}
+
+/* ---------- Navigasi ---------- */
+nav {
+    margin: 1.5rem 0;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    list-style: none;
+}
+
+nav a {
+    display: inline-block;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--panel);
+    border: 2px solid var(--panel-light);
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+    color: var(--ink);
+    background: var(--emas);
+    border-color: var(--emas);
+}
+
+nav a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--emas-pucat);
+    outline-offset: 3px;
+}
+
+/* ---------- Judul seksi ---------- */
+section h2 {
+    text-align: center;
+    font-weight: 700;
+    color: var(--emas);
+}
+
+#games {
+    padding: 1rem 1.5rem 3.5rem;
+}
+
+#games h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.subjudul {
+    margin: 0.4rem auto 2.4rem;
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+/* ---------- Kartu game ---------- */
+.card-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.card {
+    width: var(--card-w);
+    height: var(--card-h);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    transition: 0.5s;
+    cursor: pointer;
+    border: 2px solid transparent;
+    /* bingkai gradasi: lapisan atas = isi kartu, lapisan bawah = warna bingkai */
+    background:
+        linear-gradient(var(--kartu), var(--kartu)) padding-box,
+        linear-gradient(160deg, var(--emas), var(--mawar), var(--anggur)) border-box;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+/* Nama game yang selalu terlihat; tertutup lapisan gelap saat kartu di-hover */
+.card .nama {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--paper);
+    background: rgba(10, 6, 23, 0.7);
+    border: 1px solid rgba(255, 201, 60, 0.5);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+}
+
+.card .layer {
+    background: linear-gradient(
+        to top,
+        rgba(10, 6, 23, 1) 0%,
+        rgba(10, 6, 23, 0.95) 62%,
+        rgba(10, 6, 23, 0.25) 100%
+    );
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.card .info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -50%;
+    padding: 15px;
+    opacity: 0;
+    transition: 0.5s bottom, 1.75s opacity;
+}
+
+.info h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--emas);
+    text-shadow:
+        0 1px 2px rgba(10, 0, 0, 0.5),
+        0 2px 4px rgba(10, 0, 0, 0.5),
+        0 4px 8px rgba(10, 0, 0, 0.5);
+}
+
+.info p {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #f1ecff;
+    text-shadow:
+        0 1px 2px rgba(10, 0, 0, 0.5),
+        0 2px 4px rgba(10, 0, 0, 0.5),
+        0 4px 8px rgba(10, 0, 0, 0.5);
+}
+
+/* ---------- Tombol Explore Characters ---------- */
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+    background: linear-gradient(90deg, var(--emas), var(--ambar), var(--mawar));
+    border-radius: 999px;
+    box-shadow: 0 3px 0 #b35a1c;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+.btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #b35a1c;
+}
+
+/* Efek hover kartu. Aturan lama punya koma yang hilang sehingga hanya .layer
+   yang benar-benar terkena scale. Perilakunya sengaja dibiarkan sama. */
+.card:hover .layer {
+    transform: scale(1.1);
+}
+
+.card:hover,
+.card:focus-within {
+    box-shadow:
+        0 16px 40px rgba(255, 138, 61, 0.35),
+        0 0 30px rgba(255, 79, 139, 0.25);
+}
+
+.card:hover .layer,
+.card:focus-within .layer {
+    opacity: 1;
+}
+
+.card:hover .info,
+.card:focus-within .info {
+    bottom: 0;
+    opacity: 1;
+}
+
+.card-group:hover > .card:not(:hover) {
+    filter: blur(5px);
+}
+
+.card-group .card {
+    animation: masuk 0.8s ease-out backwards;
+}
+
+.card-group .card:nth-child(1) { animation-delay: 0.2s; }
+.card-group .card:nth-child(2) { animation-delay: 0.5s; }
+.card-group .card:nth-child(3) { animation-delay: 0.8s; }
+.card-group .card:nth-child(4) { animation-delay: 1.1s; }
+.card-group .card:nth-child(5) { animation-delay: 1.4s; }
+
+/* ---------- Tentang ---------- */
+#tentang {
+    width: min(100% - 3rem, 760px);
+    margin: 0 auto 3.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background:
+        linear-gradient(var(--kartu), var(--kartu)) padding-box,
+        linear-gradient(120deg, var(--emas-pucat), var(--ambar), var(--mawar), var(--anggur)) border-box;
+}
+
+#tentang h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.4rem;
+}
+
+#tentang p {
+    max-width: 60ch;
+    margin: 0 auto;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+footer {
+    width: 100%;
+    margin-top: auto; /* mendorong footer ke dasar halaman */
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Animasi (tidak diubah) ---------- */
+@keyframes zoom-pelan {
+    from { transform: scale(1) translate(0, 0); }
+    to   { transform: scale(1.12) translate(-1.5%, 1%); }
+}
+
+@keyframes latar {
+    0% {
+        background-position: 0% 0%, 100% 0%, 50% 100%;
+    }
+    100% {
+        background-position: 100% 100%, 0% 100%, 50% 0%;
+    }
+}
+
+@keyframes aurora {
+    from { transform: translateX(-4%) scale(1);   opacity: 0.7; }
+    to   { transform: translateX(4%)  scale(1.1); opacity: 1; }
+}
+
+@keyframes ketik-rapat {
+    from { letter-spacing: 14px; opacity: 0; }
+    to   { letter-spacing: 3px;  opacity: 1; }
+}
+
+@keyframes kilau {
+    from { background-position: 150% 0, 0% 0; }
+    to   { background-position: -50% 0, 100% 0; }
+}
+
+@keyframes melayang {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+@keyframes garis {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+@keyframes warna {
+    from { background-position: 0% 0; }
+    to   { background-position: 100% 0; }
+}
+
+@keyframes denyut {
+    0%, 100% { box-shadow: 0 0 8px rgba(255, 201, 60, 0.4); }
+    50%      { box-shadow: 0 0 22px rgba(255, 79, 139, 0.75); }
+}
+
+@keyframes muncul {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+@keyframes cahaya {
+    from { background-position: 0% 0;   filter: brightness(0.9); }
+    to   { background-position: 100% 0; filter: brightness(1.25); }
+}
+
+@keyframes masuk {
+    from {
+        opacity: 0;
+        transform: translateX(-60px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 480px) {
+    header p {
+        --potong: 12px;
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+    header .tagline {
+        padding: 10px 22px;
+        font-size: 1rem;
+    }
+
+    #games {
+        padding-inline: 1rem;
+    }
+}
+
+/* ---------- Hormati preferensi "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    header::before,
+    header h1,
+    header h1::after,
+    header p,
+    header p::before,
+    .langit,
+    .card-group .card {
+        animation: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar lengkap karakter Honkai: Star Rail. Filter berdasarkan rarity, elemen, Path, atau cari nama karakter, lalu susun timmu sendiri.">
+    <meta name="theme-color" content="#1a1e55">
+    <title>Honkai: Star Rail | GameVerse</title>
+
+    <!-- Font Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="hsr.css">
+</head>
+<body data-page="hsr">
+    <!-- Latar: gambar langit Star Rail + matahari, awan, kilau lensa, bintang, dan meteor -->
+    <div class="dunia" aria-hidden="true">
+        <div class="langit"></div>
+        <div class="matahari">
+            <span class="flare"></span>
+            <span class="sinar"></span>
+            <span class="garis-lensa"></span>
+        </div>
+        <div class="awan awan-a"></div>
+        <div class="awan awan-b"></div>
+        <div class="orbit"></div>
+        <div class="bintang-latar">
+            <i style="--x:6%;  --y:12%; --u:14px; --d:4s; --t:-1s;  --w:#ffffff;"></i>
+            <i style="--x:15%; --y:35%; --u:9px;  --d:5s; --t:-3s;  --w:#ffe9b0;"></i>
+            <i style="--x:23%; --y:8%;  --u:11px; --d:6s; --t:-2s;  --w:#d9e6ff;"></i>
+            <i style="--x:33%; --y:22%; --u:8px;  --d:4.5s; --t:-4s; --w:#ffc2ea;"></i>
+            <i style="--x:44%; --y:10%; --u:12px; --d:5.5s; --t:-1.5s; --w:#ffffff;"></i>
+            <i style="--x:58%; --y:30%; --u:9px;  --d:4s; --t:-2.5s; --w:#ffe9b0;"></i>
+            <i style="--x:66%; --y:6%;  --u:13px; --d:6s; --t:-5s;  --w:#d9e6ff;"></i>
+            <i style="--x:76%; --y:26%; --u:10px; --d:5s; --t:-0.5s; --w:#ffc2ea;"></i>
+            <i style="--x:85%; --y:14%; --u:14px; --d:4.8s; --t:-3.5s; --w:#ffffff;"></i>
+            <i style="--x:93%; --y:38%; --u:8px;  --d:5.2s; --t:-2s; --w:#ffe9b0;"></i>
+            <i style="--x:10%; --y:58%; --u:9px;  --d:6s; --t:-4.5s; --w:#d9e6ff;"></i>
+            <i style="--x:90%; --y:62%; --u:11px; --d:4.2s; --t:-1s; --w:#ffffff;"></i>
+        </div>
+        <div class="meteor">
+            <i style="--y:8%;  --d:9s;  --t:-1s;"></i>
+            <i style="--y:22%; --d:13s; --t:-7s;"></i>
+            <i style="--y:4%;  --d:17s; --t:-12s;"></i>
+        </div>
+        <div class="partikel">
+            <i style="--x:5%;  --u:4px; --d:18s; --t:-2s;  --w:#ffffff;"></i>
+            <i style="--x:14%; --u:6px; --d:24s; --t:-14s; --w:#cfe4ff;"></i>
+            <i style="--x:22%; --u:3px; --d:15s; --t:-7s;  --w:#ffd6f0;"></i>
+            <i style="--x:31%; --u:5px; --d:21s; --t:-18s; --w:#ffffff;"></i>
+            <i style="--x:40%; --u:4px; --d:17s; --t:-4s;  --w:#ffe9b0;"></i>
+            <i style="--x:49%; --u:7px; --d:26s; --t:-11s; --w:#cfe4ff;"></i>
+            <i style="--x:58%; --u:3px; --d:16s; --t:-9s;  --w:#ffffff;"></i>
+            <i style="--x:66%; --u:5px; --d:22s; --t:-16s; --w:#ffd6f0;"></i>
+            <i style="--x:74%; --u:4px; --d:19s; --t:-5s;  --w:#ffffff;"></i>
+            <i style="--x:82%; --u:6px; --d:25s; --t:-20s; --w:#cfe4ff;"></i>
+            <i style="--x:90%; --u:3px; --d:14s; --t:-8s;  --w:#ffe9b0;"></i>
+            <i style="--x:96%; --u:5px; --d:20s; --t:-13s; --w:#ffffff;"></i>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <span class="label">✦ Koleksi Karakter</span>
+        <h1>Honkai: Star Rail</h1>
+
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">← Daftar Game</a></li>
+                <li><a href="#karakter">Karakter</a></li>
+                <li><a href="saran.html">Saran</a></li>
+            </ul>
+        </nav>
+
+        <p class="pengantar">Honkai: Star Rail adalah game RPG sci-fi bergaya turn-based buatan HoYoverse. Kamu menjelajahi galaksi bersama Astral Express, dan setiap karakter punya satu elemen (Physical, Fire, Ice, Lightning, Wind, Quantum, Imaginary) serta satu Path yang menentukan gaya bertarungnya. Gunakan filter di bawah untuk menemukan karakter yang kamu cari, lalu susun timmu sendiri.</p>
+    </header>
+
+    <main>
+        <section id="karakter" aria-labelledby="judul-karakter">
+            <h2 class="judul-seksi" id="judul-karakter">Daftar Karakter</h2>
+            <p class="subjudul">Arahkan kursor ke karakter untuk melihat deskripsi singkatnya, klik untuk memasukkannya ke tim.</p>
+
+            <!-- Filter -->
+            <div class="filter">
+                <div class="fg">
+                    <span class="lbl" id="lbl-rarity">Rarity</span>
+                    <div class="seg" id="f-rarity" role="group" aria-labelledby="lbl-rarity">
+                        <button type="button" data-v="all" aria-pressed="true">Semua</button>
+                        <button type="button" data-v="5" aria-pressed="false">★ 5</button>
+                        <button type="button" data-v="4" aria-pressed="false">★ 4</button>
+                    </div>
+                </div>
+                <div class="fg">
+                    <label for="f-path">Path</label>
+                    <select id="f-path">
+                        <option value="all">All</option>
+                        <option value="destruction">Destruction</option>
+                        <option value="hunt">The Hunt</option>
+                        <option value="erudition">Erudition</option>
+                        <option value="harmony">Harmony</option>
+                        <option value="nihility">Nihility</option>
+                        <option value="preservation">Preservation</option>
+                        <option value="abundance">Abundance</option>
+                        <option value="remembrance">Remembrance</option>
+                        <option value="elation">Elation</option>
+                    </select>
+                </div>
+                <div class="fg cari">
+                    <label for="f-cari">Search</label>
+                    <svg class="ikon-cari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+                    <input type="search" id="f-cari" placeholder="Search..." autocomplete="off">
+                </div>
+
+                <!-- Tombol elemen berbentuk berlian (diisi lewat JavaScript) -->
+                <div class="elemen-baris" id="f-elemen" role="group" aria-label="Filter elemen">
+                    <span class="lbl">Element</span>
+                </div>
+            </div>
+
+            <!-- Tim Astral Express -->
+            <div class="tim" aria-label="Tim Astral Express">
+                <div class="tim-atas">
+                    <h3>✦ Tim Astral Express</h3>
+                    <p id="tim-info"></p>
+                    <button type="button" class="kosongkan" id="tim-reset">Kosongkan</button>
+                </div>
+                <div class="slots" id="slots"></div>
+            </div>
+
+            <!-- Roster -->
+            <div class="panel">
+                <div class="grid" id="roster" aria-live="polite"></div>
+                <p class="kosong" id="kosong" hidden>Tidak ada karakter yang cocok dengan filter ini.</p>
+            </div>
+            <p class="jumlah" id="jumlah"></p>
+        </section>
+    </main>
+
+    <nav aria-label="Navigasi Kembali">
+        <ul>
+            <li><a href="index.html">Kembali</a></li>
+        </ul>
+    </nav>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 GameVerse. Semua hak dilindungi.</p>
+        <p>Honkai: Star Rail dan seluruh karakternya adalah milik HoYoverse. Halaman ini dibuat sebagai fan page.</p>
+    </footer>
+
+    <script src="GameVerse.js" defer></script>
+    
+
+    <script>
+    /* ==========================================================
+       DATA KARAKTER
+       Format: [nama, elemen, path, bintang, baru? (1 = tampil tanda NEW)]
+       Ubah / tambah baris di sini kalau ada data yang kurang pas.
+       Gambar otomatis dicari di folder HSR/ (contoh: The Herta -> HSR/TheHerta.jpg).
+       ========================================================== */
+    const KARAKTER = [
+        /* ----- Bintang 5 ----- */
+        ["Aeon Aha", "quantum", "elation", 5, 1],
+        ["Acheron", "lightning", "nihility", 5],
+        ["Aglaea", "lightning", "remembrance", 5],
+        ["Anaxa", "wind", "erudition", 5],
+        ["Archer", "quantum", "hunt", 5],
+        ["Argenti", "physical", "erudition", 5],
+        ["Ashveil", "lightning", "hunt", 5],
+        ["Aventurine", "imaginary", "preservation", 5],
+        ["Aventurine (Quantum)", "quantum", "elation", 5],
+        ["Bailu", "lightning", "abundance", 5],
+        ["Black Swan", "wind", "nihility", 5],
+        ["Blade", "wind", "destruction", 5],
+        ["Boothill", "physical", "hunt", 5],
+        ["Bronya", "wind", "harmony", 5],
+        ["Castorice", "quantum", "remembrance", 5],
+        ["Cerydra", "wind", "harmony", 5],
+        ["Cipher", "quantum", "nihility", 5],
+        ["Clara", "physical", "destruction", 5],
+        ["Cyrene", "ice", "remembrance", 5],
+        ["Dan Heng • Imbibitor Lunae", "imaginary", "destruction", 5],
+        ["Dan Heng • Permansor Terrae", "physical", "preservation", 5],
+        ["Dr. Ratio", "imaginary", "hunt", 5],
+        ["Evanescia", "physical", "elation", 5],
+        ["Evernight", "ice", "remembrance", 5],
+        ["Feixiao", "wind", "hunt", 5],
+        ["Firefly", "fire", "destruction", 5],
+        ["Fu Xuan", "quantum", "preservation", 5],
+        ["Fugue", "fire", "nihility", 5],
+        ["Gepard", "ice", "preservation", 5],
+        ["Gilgamesh", "lightning", "destruction", 5],
+        ["Himeko", "fire", "erudition", 5],
+        ["Himeko (Novaflare)", "fire", "erudition", 5],
+        ["Huohuo", "wind", "abundance", 5],
+        ["Hyacine", "wind", "abundance", 5],
+        ["Hysilens", "physical", "nihility", 5],
+        ["Jade", "quantum", "erudition", 5],
+        ["Jiaoqiu", "fire", "nihility", 5],
+        ["Jing Yuan", "lightning", "erudition", 5],
+        ["Jingliu", "ice", "destruction", 5],
+        ["Kafka", "lightning", "nihility", 5],
+        ["Lingsha", "fire", "abundance", 5],
+        ["Luocha", "imaginary", "abundance", 5],
+        ["Mortenax Blade", "fire", "destruction", 5],
+        ["Mydei", "imaginary", "destruction", 5],
+        ["Pearl", "ice", "preservation", 5],
+        ["Phainon", "physical", "destruction", 5],
+        ["Rappa", "imaginary", "erudition", 5],
+        ["Rin Tohsaka", "quantum", "harmony", 5],
+        ["Robin", "physical", "harmony", 5],
+        ["Robin - Summer", "wind", "harmony", 5],
+        ["Ruan Mei", "ice", "harmony", 5],
+        ["Saber", "wind", "destruction", 5],
+        ["Seele", "quantum", "hunt", 5],
+        ["Silver Wolf", "quantum", "nihility", 5],
+        ["Silver Wolf LV.999", "imaginary", "nihility", 5],
+        ["Sparkle", "quantum", "harmony", 5],
+        ["Sparxie", "fire", "elation", 5],
+        ["Sunday", "imaginary", "harmony", 5],
+        ["The Dahlia", "fire", "elation", 5],
+        ["The Herta", "ice", "erudition", 5],
+        ["Topaz and Numby", "fire", "hunt", 5],
+        ["Trailblazer (Preservation)", "fire", "preservation", 5],
+        ["Trailblazer (Remembrance)", "ice", "remembrance", 5],
+        ["Trailblazer (Harmony)", "imaginary", "harmony", 5],
+        ["Trailblazer (Elation)", "lightning", "elation", 5],
+        ["Trailblazer (Destruction)", "physical", "destruction", 5],
+        ["Tribbie", "quantum", "harmony", 5],
+        ["Welt", "imaginary", "nihility", 5],
+        ["Yanqing", "ice", "hunt", 5],
+        ["Yao Guang", "physical", "elation", 5],
+        ["Yunli", "physical", "destruction", 5],
+        /* ----- Bintang 4 ----- */
+        ["Arlan", "lightning", "destruction", 4],
+        ["Asta", "fire", "harmony", 4],
+        ["Dan Heng", "wind", "hunt", 4],
+        ["Gallagher", "fire", "abundance", 4],
+        ["Guinaifen", "fire", "nihility", 4],
+        ["Hanya", "physical", "harmony", 4],
+        ["Herta", "ice", "erudition", 4],
+        ["Hook", "fire", "destruction", 4],
+        ["Luka", "physical", "nihility", 4],
+        ["Lynx", "quantum", "abundance", 4],
+        ["March 7th", "ice", "preservation", 4],
+        ["March 7th (Hunt)", "imaginary", "hunt", 4],
+        ["Misha", "ice", "destruction", 4],
+        ["Moze", "lightning", "nihility", 4],
+        ["Natasha", "physical", "abundance", 4],
+        ["Pela", "ice", "nihility", 4],
+        ["Qingque", "quantum", "erudition", 4],
+        ["Sampo", "wind", "nihility", 4],
+        ["Serval", "lightning", "erudition", 4],
+        ["Sushang", "physical", "hunt", 4],
+        ["Tingyun", "lightning", "harmony", 4],
+        ["Xueyi", "quantum", "destruction", 4],
+        ["Yukong", "imaginary", "harmony", 4]
+    ];
+
+    /* ==========================================================
+       DESKRIPSI SINGKAT (muncul di samping kursor)
+       Kunci = nama persis seperti di KARAKTER. Yang belum ada
+       otomatis memakai teks cadangan dari elemen dan Path-nya.
+       ========================================================== */
+    const TB_DESK = "Karakter utama yang menaiki Astral Express. Bisa berganti Path dan elemen sesuai versinya.";
+    const FATE_DESK = "Karakter kolaborasi dari Fate/stay night yang hadir di Honkai: Star Rail.";
+
+    const DESKRIPSI = {
+        "The Herta": "Anggota Genius Society nomor 83 sekaligus Emanator Erudition. Menyerang banyak musuh sekaligus dan paling kuat bila ada karakter Erudition lain di tim.",
+        "Firefly": "Gadis di balik baju tempur SAM. Berubah ke Complete Combustion untuk menghancurkan pertahanan musuh, dan sangat mengandalkan Break Effect.",
+        "Cyrene": "Sahabat masa kecil Phainon dari Amphoreus. Berada di Path Remembrance dan lebih banyak mendukung tim daripada bertarung langsung.",
+        "Evanescia": "Karakter Elation yang kitnya berputar pada Certified Banger. Dikumpulkan bersama tim lalu diubah menjadi serangan besar dari CRIT DMG.",
+        "Kafka": "Anggota Stellaron Hunters yang tenang dan mematikan. Memasang efek Shock pada musuh dan bisa memicunya sekaligus.",
+        "Yao Guang": "Karakter Elation pertama di Honkai: Star Rail. Memasang Zone yang menambah Elation tim dan mengumpulkan Punchline untuk membuka Aha Instant.",
+        "Acheron": "Emanator Nihility yang bertarung dengan pedang dan petir, menyimpan kebencian yang dalam.",
+        "Aglaea": "Garmentmaker dari Amphoreus, karakter Remembrance yang bertarung bersama Memosprite-nya.",
+        "Archer": FATE_DESK,
+        "Saber": FATE_DESK,
+        "Rin Tohsaka": FATE_DESK,
+        "Gilgamesh": FATE_DESK,
+        "Argenti": "Knight of Beauty yang menyerang banyak musuh sekaligus dengan Physical.",
+        "Aventurine": "Penjudi dari Interastral Peace Corporation yang mengandalkan keberuntungan untuk melindungi tim dengan perisai.",
+        "Bailu": "Vidyadhara dari Xianzhou Luofu yang menyembuhkan tim dengan cepat.",
+        "Black Swan": "Memokeeper dari Garden of Recollection yang menumpuk damage berkelanjutan pada musuh.",
+        "Blade": "Stellaron Hunter yang mengorbankan HP-nya sendiri demi serangan Destruction berat.",
+        "Boothill": "Koboi pengembara galaksi yang menyerang dengan Physical dan memburu satu target.",
+        "Bronya": "Supreme Guardian dari Belobog yang memperkuat tim dengan Harmony.",
+        "Clara": "Gadis dari Underworld Belobog yang membalas serangan bersama Svarog.",
+        "Dan Heng • Imbibitor Lunae": "Wujud naga Dan Heng yang menyerang berkali-kali dengan Destruction.",
+        "Dan Heng • Permansor Terrae": "Wujud Dan Heng yang melindungi tim dengan Preservation.",
+        "Dr. Ratio": "Cendekiawan jenius yang menyerang dengan presisi dari Path The Hunt.",
+        "Feixiao": "Jenderal Cloud Knights dari Xianzhou yang menyerang sendirian dengan cepat.",
+        "Fu Xuan": "Pembaca Takdir dari Divination Commission yang melindungi tim dengan Preservation.",
+        "Gepard": "Kapten Silvermane Guards dari Belobog yang melindungi tim dengan perisai.",
+        "Himeko": "Navigator Astral Express yang menyerang banyak musuh dengan Fire.",
+        "Huohuo": "Judge dari Ten-Lords Commission yang menyembuhkan tim dengan Wind.",
+        "Jade": "Eksekutif Interastral Peace Corporation yang menyerang dengan Quantum.",
+        "Jing Yuan": "Jenderal Cloud Knights yang menyerang banyak musuh dengan petir.",
+        "Jingliu": "Pendekar pedang dari Xianzhou yang menghancurkan musuh dengan Ice.",
+        "Luocha": "Dokter pengembara Abundance yang menyembuhkan dan memperkuat tim.",
+        "Qingque": "Anggota Divination Commission yang suka mahjong dan menyerang dengan Quantum.",
+        "Robin": "Penyanyi dari Penacony yang memperkuat tim dengan Harmony.",
+        "Ruan Mei": "Ilmuwan Genius Society yang memperkuat tim dengan Harmony Ice.",
+        "Seele": "Gadis dari Belobog yang menyerang cepat dengan Quantum dan berpindah di antara giliran.",
+        "Silver Wolf": "Hacker Stellaron Hunters yang melemahkan musuh dengan Quantum.",
+        "Sparkle": "Masked Fool dari Penacony yang memperkuat tim dengan Harmony Quantum.",
+        "Sunday": "Pemimpin Penacony yang memperkuat tim dengan Harmony Imaginary.",
+        "Topaz and Numby": "Eksekutif Interastral Peace Corporation yang bertarung bersama Numby si babi, Fire.",
+        "Tribbie": "Karakter Harmony Quantum yang memperkuat tim dengan cara yang ceria.",
+        "Welt": "Navigator Astral Express yang melemahkan musuh dengan Imaginary.",
+        "Yanqing": "Pendekar muda Cloud Knights yang menyerang dengan pedang Ice.",
+        "Yunli": "Pendekar Cloud Knights yang membalas serangan dengan Destruction Physical.",
+        "Arlan": "Kepala keamanan Herta Space Station yang mengorbankan HP demi damage Destruction.",
+        "Asta": "Astronom Herta Space Station yang memperkuat tim dengan Harmony Fire.",
+        "Dan Heng": "Penjaga Astral Express yang menyerang dengan tombak Wind.",
+        "Gallagher": "Bartender yang menyembuhkan tim dengan Abundance Fire.",
+        "Guinaifen": "Streamer Xianzhou yang memberi damage berkelanjutan dengan Fire.",
+        "Hanya": "Anggota Ten-Lords Commission yang memperkuat tim dengan Harmony.",
+        "Herta": "Pemilik Herta Space Station yang menyerang dengan Ice dari Path Erudition.",
+        "Hook": "Anak Underworld yang menyerang dengan palu Fire.",
+        "Luka": "Petarung tinju dari Underworld Belobog yang melemahkan musuh dengan Physical.",
+        "Lynx": "Penjelajah Belobog yang menyembuhkan tim dengan Abundance Quantum.",
+        "March 7th": "Penumpang Astral Express yang melindungi tim dengan perisai Ice.",
+        "March 7th (Hunt)": "March 7th dengan Path The Hunt yang menyerang dengan panah Imaginary.",
+        "Misha": "Anak dari Penacony yang menyerang dengan Ice.",
+        "Moze": "Karakter Lightning dari Nihility yang menyerang dari kegelapan.",
+        "Natasha": "Dokter dari Underworld Belobog yang menyembuhkan tim dengan Physical.",
+        "Pela": "Petugas intelijen Silvermane Guards yang melemahkan musuh dengan Ice.",
+        "Sampo": "Pedagang Underworld Belobog yang memberi damage berkelanjutan dengan Wind.",
+        "Serval": "Teknisi dan musisi dari Belobog yang menyerang dengan Lightning.",
+        "Sushang": "Prajurit Cloud Knights yang menyerang dengan pedang Physical.",
+        "Tingyun": "Foxian dari Xianzhou Luofu yang memperkuat tim dengan Lightning.",
+        "Xueyi": "Anggota Ten-Lords Commission yang menyerang dengan Quantum.",
+        "Yukong": "Pilot Xianzhou Luofu yang memperkuat tim dengan Imaginary.",
+        "Trailblazer (Preservation)": TB_DESK,
+        "Trailblazer (Remembrance)": TB_DESK,
+        "Trailblazer (Harmony)": TB_DESK,
+        "Trailblazer (Elation)": TB_DESK,
+        "Trailblazer (Destruction)": TB_DESK
+    };
+
+    const NAMA_ELEMEN = {
+        physical: "Physical", fire: "Fire", ice: "Ice", lightning: "Lightning",
+        wind: "Wind", quantum: "Quantum", imaginary: "Imaginary"
+    };
+
+    const NAMA_PATH = {
+        destruction: "Destruction", hunt: "The Hunt", erudition: "Erudition", harmony: "Harmony",
+        nihility: "Nihility", preservation: "Preservation", abundance: "Abundance",
+        remembrance: "Remembrance", elation: "Elation"
+    };
+
+    const FRASA_PATH = {
+        destruction: "menghancurkan musuh dengan damage besar",
+        hunt: "memburu satu target dengan damage tinggi",
+        erudition: "menyerang banyak musuh sekaligus",
+        harmony: "memperkuat anggota tim",
+        nihility: "melemahkan musuh dan memberi damage berkelanjutan",
+        preservation: "melindungi tim dengan perisai",
+        abundance: "menyembuhkan tim",
+        remembrance: "dibantu Memosprite yang menemaninya bertarung",
+        elation: "bermain bersama tim lewat mekanik Elation"
+    };
+
+    /* Ikon SVG elemen */
+    const IKON_ELEMEN = {
+        physical:  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg>',
+        fire:      '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>',
+        ice:       '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8L20.2 7.2"/></svg>',
+        lightning: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2L5 14h6l-1 8 8.5-12h-6z"/></svg>',
+        wind:      '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 12a2.4 2.4 0 1 1 2.4 2.4M12 12a5.600 5.600 0 1 0 5.600 5.600M12 12a9 9 0 0 1 9-9"/></svg>',
+        quantum:   '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>',
+        imaginary: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.4 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z"/></svg>'
+    };
+
+    function deskripsiKarakter(a) {
+        return DESKRIPSI[a[0]] ||
+            "Karakter bintang " + a[3] + " beratribut " + NAMA_ELEMEN[a[1]] + " dengan Path " + NAMA_PATH[a[2]] + ", berperan " + FRASA_PATH[a[2]] + ".";
+    }
+
+    function esc(t) {
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function berkas(nama) {
+        return nama.replace(/[^A-Za-z0-9]/g, "");
+    }
+
+    const MAKS_TIM = 4;
+
+    const roster = document.getElementById("roster");
+    const kosong = document.getElementById("kosong");
+    const jumlah = document.getElementById("jumlah");
+    const fCari = document.getElementById("f-cari");
+    const fPath = document.getElementById("f-path");
+    const fRarity = document.getElementById("f-rarity");
+    const wadahElemen = document.getElementById("f-elemen");
+    const slotsEl = document.getElementById("slots");
+    const timInfo = document.getElementById("tim-info");
+    const timReset = document.getElementById("tim-reset");
+
+    let tampil = [];          /* daftar indeks KARAKTER yang lolos filter */
+    let elemenAktif = "all";
+    let rarityAktif = "all";
+    let tim = [];             /* indeks KARAKTER yang masuk tim */
+
+    /* ---------- Tombol elemen berbentuk berlian ---------- */
+    Object.keys(NAMA_ELEMEN).forEach(e => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "ed " + e;
+        b.dataset.e = e;
+        b.title = NAMA_ELEMEN[e];
+        b.setAttribute("aria-label", "Elemen " + NAMA_ELEMEN[e]);
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<span class="dm"></span>' + IKON_ELEMEN[e];
+        wadahElemen.appendChild(b);
+    });
+
+    wadahElemen.addEventListener("click", ev => {
+        const b = ev.target.closest(".ed");
+        if (!b) return;
+        elemenAktif = (elemenAktif === b.dataset.e) ? "all" : b.dataset.e;  /* klik lagi untuk mematikan */
+        wadahElemen.querySelectorAll(".ed").forEach(x =>
+            x.setAttribute("aria-pressed", String(x.dataset.e === elemenAktif)));
+        tampilkan();
+    });
+
+    fRarity.addEventListener("click", ev => {
+        const b = ev.target.closest("button");
+        if (!b) return;
+        rarityAktif = b.dataset.v;
+        fRarity.querySelectorAll("button").forEach(x =>
+            x.setAttribute("aria-pressed", String(x === b)));
+        tampilkan();
+    });
+
+    /* ---------- Kartu karakter ---------- */
+    function buatKartu(id, i) {
+        const [nama, elemen, path, bintang, baru] = KARAKTER[id];
+        const n = esc(nama);
+        const dipilih = tim.includes(id);
+        return `
+        <article class="char ${elemen} r${bintang}${dipilih ? " dipilih" : ""}" style="--n:${Math.min(i, 30)}" data-id="${id}" tabindex="0" role="button" aria-pressed="${dipilih}" aria-label="${n}, ${NAMA_ELEMEN[elemen]}, ${NAMA_PATH[path]}, bintang ${bintang}">
+            <div class="ikon">
+                <div class="foto" data-inisial="${esc(nama.charAt(0))}">
+                    <img src="HSR/${berkas(nama)}.jpg" alt="${n}, karakter ${NAMA_ELEMEN[elemen]} Honkai: Star Rail" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <span class="lencana"><span class="dm"></span>${IKON_ELEMEN[elemen]}</span>
+                <span class="centang" aria-hidden="true">✓</span>
+            </div>
+            <h3 class="nama">${n}</h3>
+            ${baru ? '<span class="baru">NEW</span>' : ""}
+        </article>`;
+    }
+
+    function tampilkan() {
+        const q = fCari.value.trim().toLowerCase();
+        const p = fPath.value;
+
+        tampil = [];
+        KARAKTER.forEach((a, id) => {
+            if ((elemenAktif === "all" || a[1] === elemenAktif) &&
+                (rarityAktif === "all" || String(a[3]) === rarityAktif) &&
+                (p === "all" || a[2] === p) &&
+                (q === "" || a[0].toLowerCase().includes(q))) tampil.push(id);
+        });
+
+        sembunyikanTip();
+        roster.innerHTML = tampil.map(buatKartu).join("");
+        kosong.hidden = tampil.length > 0;
+        jumlah.textContent = "Menampilkan " + tampil.length + " dari " + KARAKTER.length + " karakter";
+    }
+
+    /* ---------- Tim Astral Express ---------- */
+    function renderTim(pesan) {
+        let html = "";
+        for (let s = 0; s < MAKS_TIM; s++) {
+            const id = tim[s];
+            if (id === undefined) {
+                html += '<div class="slot"><span class="plus">+</span><span class="sn">Slot ' + (s + 1) + "</span></div>";
+            } else {
+                const a = KARAKTER[id];
+                html += `<button type="button" class="slot isi ${a[1]}" data-id="${id}" aria-label="Lepas ${esc(a[0])} dari tim">
+                    <span class="mini r${a[3]}" style="--bg:${a[3] === 5 ? "linear-gradient(160deg,#f1c474,#9c6a35)" : "linear-gradient(160deg,#a58be6,#4b3a9c)"}" data-inisial="${esc(a[0].charAt(0))}">
+                        <img src="HSR/${berkas(a[0])}.jpg" alt="" onerror="this.style.display='none'">
+                    </span>
+                    <span class="sn">${esc(a[0])}</span>
+                </button>`;
+            }
+        }
+        slotsEl.innerHTML = html;
+
+        if (pesan) {
+            timInfo.textContent = pesan;
+        } else if (tim.length === 0) {
+            timInfo.textContent = "Klik karakter di daftar untuk menyusun tim hingga " + MAKS_TIM + " orang.";
+        } else {
+            const el = [...new Set(tim.map(id => NAMA_ELEMEN[KARAKTER[id][1]]))];
+            timInfo.textContent = tim.length + "/" + MAKS_TIM + " karakter · Elemen: " + el.join(", ");
+        }
+        timReset.disabled = tim.length === 0;
+
+        roster.querySelectorAll(".char").forEach(k => {
+            const on = tim.includes(Number(k.dataset.id));
+            k.classList.toggle("dipilih", on);
+            k.setAttribute("aria-pressed", String(on));
+        });
+    }
+
+    function ubahTim(id) {
+        const pos = tim.indexOf(id);
+        if (pos >= 0) {
+            tim.splice(pos, 1);
+            renderTim();
+        } else if (tim.length < MAKS_TIM) {
+            tim.push(id);
+            renderTim();
+        } else {
+            renderTim("Tim sudah penuh. Klik karakter di slot untuk melepasnya.");
+        }
+    }
+
+    slotsEl.addEventListener("click", ev => {
+        const s = ev.target.closest(".slot.isi");
+        if (s) ubahTim(Number(s.dataset.id));
+    });
+
+    timReset.addEventListener("click", () => {
+        tim = [];
+        renderTim();
+    });
+
+    roster.addEventListener("click", ev => {
+        const k = ev.target.closest(".char");
+        if (!k) return;
+        ubahTim(Number(k.dataset.id));
+        tampilkanTip(k);
+    });
+
+    roster.addEventListener("keydown", ev => {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        const k = ev.target.closest(".char");
+        if (!k) return;
+        ev.preventDefault();
+        ubahTim(Number(k.dataset.id));
+        tampilkanTip(k);
+    });
+
+    /* ---------- Tooltip deskripsi di samping kursor ---------- */
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+
+    function tampilkanTip(kartu) {
+        const id = Number(kartu.dataset.id);
+        const a = KARAKTER[id];
+        if (!a) return;
+        const dalamTim = tim.includes(id);
+        tip.className = "tip tampil " + a[1];
+        tip.innerHTML =
+            "<h4>" + esc(a[0]) + "</h4>" +
+            '<div class="bt b' + a[3] + '">' + "★".repeat(a[3]) + "</div>" +
+            '<div class="meta"><span>' + NAMA_ELEMEN[a[1]] + "</span><span>" + NAMA_PATH[a[2]] + "</span></div>" +
+            "<p>" + esc(deskripsiKarakter(a)) + "</p>" +
+            '<div class="aksi">' + (dalamTim ? "Klik untuk melepas dari tim" : "Klik untuk menambahkan ke tim") + "</div>";
+    }
+
+    function geserTip(x, y) {
+        const g = 18, w = tip.offsetWidth, h = tip.offsetHeight;
+        let l = x + g, t = y + g;
+        if (l + w > window.innerWidth - 8) l = x - g - w;   /* balik ke kiri kursor kalau mentok */
+        if (t + h > window.innerHeight - 8) t = y - g - h;  /* balik ke atas kursor kalau mentok */
+        tip.style.left = Math.max(8, l) + "px";
+        tip.style.top = Math.max(8, t) + "px";
+    }
+
+    function sembunyikanTip() {
+        tip.classList.remove("tampil");
+    }
+
+    roster.addEventListener("pointerover", e => {
+        const k = e.target.closest(".char");
+        if (!k) return;
+        tampilkanTip(k);
+        geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointermove", e => {
+        if (e.target.closest(".char") && tip.classList.contains("tampil")) geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointerout", e => {
+        if (e.pointerType === "touch") return;  /* di layar sentuh, tooltip hilang saat ketuk di luar kartu */
+        const k = e.target.closest(".char");
+        if (k && !k.contains(e.relatedTarget)) sembunyikanTip();
+    });
+
+    /* Dukungan keyboard (Tab) */
+    roster.addEventListener("focusin", e => {
+        const k = e.target.closest(".char");
+        if (!k || !k.matches(":focus-visible")) return;
+        tampilkanTip(k);
+        const r = k.getBoundingClientRect();
+        geserTip(r.right - 24, r.top + 24);
+    });
+    roster.addEventListener("focusout", sembunyikanTip);
+
+    document.addEventListener("pointerdown", e => {
+        if (!e.target.closest(".char")) sembunyikanTip();
+    });
+    window.addEventListener("scroll", sembunyikanTip, { passive: true });
+
+    fPath.addEventListener("change", tampilkan);
+    fCari.addEventListener("input", tampilkan);
+    tampilkan();
+    renderTim();
+    </script>
+</body>
+</html>

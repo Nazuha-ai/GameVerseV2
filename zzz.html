@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daftar lengkap Agen Zenless Zone Zero. Filter berdasarkan rarity, element, specialty, atau cari nama Agen.">
+    <meta name="theme-color" content="#070b1c">
+    <title>Zenless Zone Zero | GameVerse</title>
+
+    <!-- Font: Bungee (judul neon) dan Poppins (teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="zzz.css">
+</head>
+<body data-page="zzz">
+    <!-- Latar: gambar New Eridu malam hari + lampu, neon, awan, partikel, scanline -->
+    <div class="dunia" aria-hidden="true">
+        <div class="kota">
+            <span class="bulan"></span>
+            <span class="sorot"></span>
+            <span class="neon n-cyan"></span>
+            <span class="neon n-teal"></span>
+            <span class="neon n-pink"></span>
+            <span class="neon n-merah"></span>
+            <span class="neon n-emas"></span>
+            <span class="neon n-biru"></span>
+        </div>
+        <div class="awan"></div>
+        <div class="partikel">
+            <i style="--x:6%;  --u:4px; --d:22s; --t:-3s;  --w:#46e6ff;"></i>
+            <i style="--x:15%; --u:5px; --d:28s; --t:-15s; --w:#ff4fa0;"></i>
+            <i style="--x:24%; --u:3px; --d:19s; --t:-8s;  --w:#ffd23d;"></i>
+            <i style="--x:33%; --u:4px; --d:25s; --t:-19s; --w:#ffffff;"></i>
+            <i style="--x:42%; --u:6px; --d:30s; --t:-11s; --w:#46e6ff;"></i>
+            <i style="--x:51%; --u:3px; --d:20s; --t:-5s;  --w:#ff4fa0;"></i>
+            <i style="--x:59%; --u:5px; --d:26s; --t:-17s; --w:#ffd23d;"></i>
+            <i style="--x:67%; --u:4px; --d:23s; --t:-9s;  --w:#ffffff;"></i>
+            <i style="--x:75%; --u:6px; --d:29s; --t:-22s; --w:#46e6ff;"></i>
+            <i style="--x:83%; --u:3px; --d:18s; --t:-6s;  --w:#ff4fa0;"></i>
+            <i style="--x:90%; --u:5px; --d:24s; --t:-13s; --w:#ffd23d;"></i>
+            <i style="--x:96%; --u:4px; --d:27s; --t:-2s;  --w:#ffffff;"></i>
+        </div>
+        <div class="scan"></div>
+        <div class="gelap"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <span class="label">✦ Arsip Agen</span>
+        <h1>Zenless Zone Zero</h1>
+
+        <nav aria-label="Navigasi utama">
+            <ul>
+                <li><a href="index.html">← Daftar Game</a></li>
+                <li><a href="#agen">Agen</a></li>
+                <li><a href="saran.html">Saran</a></li>
+            </ul>
+        </nav>
+
+        <p class="pengantar">Zenless Zone Zero adalah ARPG urban fantasy buatan HoYoverse. Dunianya dilanda bencana bernama Hollows yang menghancurkan masyarakat modern, dan para Proxy memandu Agent menjelajahi Hollow di kota New Eridu. Setiap Agent punya atribut, spesialisasi, dan faksi sendiri. Gunakan filter di bawah untuk menemukan Agent yang kamu cari.</p>
+    </header>
+
+    <main>
+        <section id="agen" aria-labelledby="judul-agen">
+            <h2 class="judul-seksi" id="judul-agen">Daftar Agen</h2>
+            <p class="subjudul">Arahkan kursor ke ikon untuk melihat cahaya atributnya.</p>
+
+            <!-- Filter -->
+            <div class="filter">
+                <div class="fg">
+                    <label for="f-rarity">Rarity</label>
+                    <select id="f-rarity">
+                        <option value="all">All</option>
+                        <option value="S">S</option>
+                        <option value="A">A</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label for="f-element">Element</label>
+                    <select id="f-element">
+                        <option value="all">All</option>
+                        <option value="physical">Physical</option>
+                        <option value="fire">Fire</option>
+                        <option value="ice">Ice</option>
+                        <option value="electric">Electric</option>
+                        <option value="ether">Ether</option>
+                        <option value="auric">Auric Ink</option>
+                        <option value="lumiflux">Lumiflux</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label for="f-specialty">Specialty</label>
+                    <select id="f-specialty">
+                        <option value="all">All</option>
+                        <option value="Attack">Attack</option>
+                        <option value="Stun">Stun</option>
+                        <option value="Anomaly">Anomaly</option>
+                        <option value="Support">Support</option>
+                        <option value="Defense">Defense</option>
+                        <option value="Rupture">Rupture</option>
+                    </select>
+                </div>
+                <div class="fg cari">
+                    <label for="f-cari" class="sr">Cari agen</label>
+                    <svg class="ikon-cari" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+                    <input type="search" id="f-cari" placeholder="Search..." autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Roster -->
+            <div class="panel">
+                <div class="grid" id="roster" aria-live="polite"></div>
+                <p class="kosong" id="kosong" hidden>Tidak ada Agent yang cocok dengan filter ini.</p>
+            </div>
+            <p class="jumlah" id="jumlah"></p>
+
+            <nav class="kembali" aria-label="Navigasi kembali">
+                <ul>
+                    <li><a href="index.html">Kembali</a></li>
+                </ul>
+            </nav>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 GameVerse. Semua hak dilindungi.</p>
+        <p>Zenless Zone Zero dan seluruh karakternya adalah milik HoYoverse. Halaman ini dibuat sebagai fan page.</p>
+    </footer>
+
+    <script src="GameVerse.js" defer></script>
+
+    <script>
+    /* ==========================================================
+       DATA AGEN
+       Format: [nama tampil, element, specialty, rarity, file gambar (opsional), baru?]
+       Ubah / tambah baris di sini kalau ada data yang kurang pas.
+       Gambar otomatis dicari di folder ZZZ/ (contoh: ZZZ/ZhuYuan.jpg).
+       ========================================================== */
+    const AGEN = [
+        ["Sunbringer", "auric", "Attack", "S", null, true],
+        ["Ellen", "ice", "Attack", "S", "Ellen"],
+        ["Alice", "physical", "Anomaly", "S"],
+        ["Anby Soldier 0", "electric", "Stun", "S"],
+        ["Aria", "ether", "Support", "S"],
+        ["Astra Yao", "ether", "Support", "S", "AstraYao"],
+        ["Banyue", "fire", "Attack", "S"],
+        ["Billy - Starlight Knight", "physical", "Attack", "S"],
+        ["Burnice", "fire", "Anomaly", "S"],
+        ["Caesar", "physical", "Defense", "S"],
+        ["Cissia", "electric", "Support", "S"],
+        ["Claret", "electric", "Attack", "S"],
+        ["Dialyn", "physical", "Stun", "S"],
+        ["Evelyn", "fire", "Attack", "S"],
+        ["Grace", "electric", "Anomaly", "S"],
+        ["Harumasa", "electric", "Attack", "S"],
+        ["Hugo", "ice", "Attack", "S"],
+        ["Jane Doe", "physical", "Anomaly", "S", "JaneDoe"],
+        ["Ju Fufu", "fire", "Stun", "S"],
+        ["Koleda", "fire", "Stun", "S"],
+        ["Lighter", "fire", "Stun", "S"],
+        ["Lucia", "ether", "Support", "S"],
+        ["Lycaon", "ice", "Stun", "S"],
+        ["Nangong Yu", "ether", "Defense", "S"],
+        ["Nekomata", "physical", "Attack", "S"],
+        ["Phoenix", "fire", "Stun", "S"],
+        ["Remielle", "lumiflux", "Anomaly", "S", "Remielle"],
+        ["Rina", "electric", "Support", "S"],
+        ["Soldier 11", "fire", "Attack", "S"],
+        ["Miyabi", "ice", "Anomaly", "S"],
+        ["Norma", "fire", "Support", "S"],
+        ["Orphie & Magus", "fire", "Attack", "S"],
+        ["Promeia", "ice", "Support", "S"],
+        ["Pyrois", "ether", "Rupture", "S"],
+        ["Qingyi", "electric", "Stun", "S"],
+        ["Roxy", "auric", "Support", "S"],
+        ["Seed", "electric", "Attack", "S"],
+        ["Severian", "auric", "Defense", "S"],
+        ["Sigrid", "ice", "Defense", "S"],
+        ["Sunna", "physical", "Support", "S"],
+        ["Trigger", "electric", "Stun", "S"],
+        ["Vivian", "ether", "Anomaly", "S", "Vivian"],
+        ["Yanagi", "electric", "Anomaly", "S"],
+        ["Zhu Yuan", "ether", "Attack", "S"],
+        ["Velina", "auric", "Support", "S"],
+        ["Ye Shunguang", "physical", "Attack", "S", "YeShunguang"],
+        ["Yidhari", "ice", "Rupture", "S"],
+        ["Yixuan", "auric", "Rupture", "S", "Yixuan"],
+        ["Yuzuha", "physical", "Support", "S"],
+        ["Zhao", "ice", "Defense", "S"],
+        ["Anby", "electric", "Stun", "A"],
+        ["Anton", "electric", "Attack", "A"],
+        ["Ben", "fire", "Defense", "A"],
+        ["Billy", "physical", "Attack", "A"],
+        ["Corin", "physical", "Attack", "A"],
+        ["Lucy", "fire", "Support", "A"],
+        ["Nicole", "ether", "Support", "A"],
+        ["Piper", "physical", "Anomaly", "A"],
+        ["Soukaku", "ice", "Support", "A"],
+        ["Manato", "fire", "Attack", "A"],
+        ["Pan Yinhu", "physical", "Defense", "A"],
+        ["Pulchra", "physical", "Stun", "A"],
+        ["Seth", "electric", "Defense", "A"]
+    ];
+
+    const NAMA_ELEMEN = {
+        physical: "Physical", fire: "Fire", ice: "Ice", electric: "Electric",
+        ether: "Ether", auric: "Auric Ink", lumiflux: "Lumiflux"
+    };
+
+    /* Ikon SVG kecil untuk tiap element */
+    const IKON_ELEMEN = {
+        fire:     '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>',
+        ice:      '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8L20.2 7.2"/></svg>',
+        electric: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2L5 14h6l-1 8 8.5-12h-6z"/></svg>',
+        ether:    '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>',
+        physical: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.5L12 17l-5.9 3.1 1.1-6.5L2.5 9 9 8z"/></svg>',
+        auric:    '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>',
+        lumiflux: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l9 10-9 10-9-10z"/></svg>'
+    };
+
+    /* Simbol specialty */
+    const IKON_SPESIALIS = {
+        Attack: "⚔", Stun: "◎", Anomaly: "❖", Support: "✚", Defense: "◈", Rupture: "✸"
+    };
+
+    /* ==========================================================
+       DESKRIPSI SINGKAT (muncul di samping kursor)
+       Tulis / ubah deskripsi di sini, kuncinya sama dengan nama di AGEN.
+       Agen yang belum punya deskripsi otomatis memakai teks cadangan
+       berdasarkan element dan specialty-nya.
+       ========================================================== */
+    const DESKRIPSI = {
+        "Ellen": "Thiren hiu yang bersekolah sambil bekerja paruh waktu di Victoria Housekeeping. Menyerang cepat dengan gunting raksasa dan mengelola Flash Freeze Charge.",
+        "Astra Yao": "Penyanyi dan idola paling terkenal di New Eridu. Memperkuat tim, mengendalikan musuh, dan memulihkan HP.",
+        "Jane Doe": "Thiren ahli perilaku kriminal yang pandai menyamar. Bertarung dengan sepasang pisau dan menumpuk Anomaly dengan cepat.",
+        "Vivian": "Murid pencuri ulung dari Mockingbird dan penggemar nomor satu Lord Phaethon. Bertarung anggun dengan payung.",
+        "Vivian Banshee": "Murid pencuri ulung dari Mockingbird dan penggemar nomor satu Lord Phaethon. Bertarung anggun dengan payung.",
+        "Remielle": "Void Hunter generasi pertama dan Agen pertama dengan atribut Lumiflux. Debut di Versi 3.1.",
+        "Yixuan": "Agen Yunkui Summit dengan spesialisasi Rupture. Memakai Auric Ink dan bertarung sebagai DPS jarak jauh yang mengandalkan Sheer Force.",
+        "Burnice": "Burnice White dari Section 6. Membakar musuh dengan senjata api menyala dan menumpuk Anomaly Fire.",
+        "Caesar": "Caesar King dari Belobog Heavy Industries. Pelindung tangguh yang menahan serangan dengan perisai besar.",
+        "Grace": "Grace Howard dari Belobog Heavy Industries. Menembakkan granat listrik untuk menumpuk Anomaly Electric.",
+        "Harumasa": "Asaba Harumasa, pemanah jitu yang menghabisi musuh dari jarak jauh dengan busur Electric.",
+        "Koleda": "Koleda Belobog dari Belobog Heavy Industries. Mengguncang keseimbangan musuh dengan serangan Fire yang berat.",
+        "Lighter": "Lighter dari Sons of Calydon. Pembuka Stun Fire yang bertarung dengan gaya jalanan.",
+        "Lycaon": "Von Lycaon dari Victoria Housekeeping. Thiren serigala yang tenang dan ahli memecah pertahanan musuh dengan Ice.",
+        "Nekomata": "Thiren kucing dari Cunning Hares. Penyerang Physical yang gesit dengan pedang.",
+        "Phoenix": "Phoenix dari Sons of Calydon. Memecah pertahanan musuh dengan serangan Fire yang brutal.",
+        "Rina": "Alexandrina Sebastiane dari Victoria Housekeeping. Pelayan anggun yang mendukung tim dengan kekuatan Electric.",
+        "Soldier 11": "Agen Section 6 dengan senjata api Fire. Menyerang cepat dan agresif dari jarak dekat.",
+        "Miyabi": "Hoshimi Miyabi, pemimpin Section 6. Bertarung dengan katana Ice yang tajam dan menumpuk Anomaly.",
+        "Qingyi": "Agen New Eridu Public Security. Melumpuhkan musuh dengan serangan Electric yang cepat.",
+        "Yanagi": "Tsukishiro Yanagi dari Section 6. Pengguna katana Electric yang menumpuk Anomaly dengan presisi.",
+        "Zhu Yuan": "Agen Public Security dengan shotgun Ether. Menyerang kuat dan efektif dari jarak menengah.",
+        "Anby": "Anby Demara dari Cunning Hares. Penyerang katana Electric yang lincah dan ahli membuat musuh Stun.",
+        "Anton": "Anton Ivanov dari Belobog Heavy Industries. Penyerang Electric yang kuat dengan senjata berat.",
+        "Ben": "Ben Bigger dari Belobog Heavy Industries. Beruang bertubuh besar yang menahan serangan sebagai pelindung Fire.",
+        "Billy": "Billy Kid dari Cunning Hares. Penembak lincah dengan dua pistol Physical.",
+        "Corin": "Corin Wickes dari Victoria Housekeeping. Pelayan yang menebas musuh dengan gergaji mesin.",
+        "Lucy": "Lucy Montefio dari Sons of Calydon. Mendukung tim dengan semangat dan atribut Fire.",
+        "Nicole": "Nicole Demara dari Cunning Hares. Mengumpulkan musuh dan memperkuat tim dengan Ether.",
+        "Soukaku": "Agen Section 6 yang mendukung tim dengan kekuatan Ice dan bantuan serangan.",
+        "Pan Yinhu": "Thiren panda yang tangguh. Menahan serangan sebagai pelindung Physical.",
+        "Pulchra": "Pulchra Fellini dari Sons of Calydon. Melumpuhkan musuh dengan serangan Physical yang berat."
+    };
+
+    const PERAN = {
+        Attack: "yang fokus menghasilkan damage utama bagi tim",
+        Stun: "yang ahli memecah pertahanan musuh dan membuka kondisi Stun",
+        Anomaly: "yang menumpuk Anomaly Buildup untuk melumpuhkan musuh",
+        Support: "yang mendukung dan memperkuat anggota tim",
+        Defense: "yang menahan serangan dan melindungi tim",
+        Rupture: "yang mengandalkan Sheer Force untuk damage besar"
+    };
+
+    function deskripsiAgen(a) {
+        return DESKRIPSI[a[0]] ||
+            "Agen " + a[3] + "-Rank beratribut " + NAMA_ELEMEN[a[1]] + " " + PERAN[a[2]] + ".";
+    }
+
+    let tampil = [];
+
+    const roster = document.getElementById("roster");
+    const kosong = document.getElementById("kosong");
+    const jumlah = document.getElementById("jumlah");
+    const fRarity = document.getElementById("f-rarity");
+    const fElemen = document.getElementById("f-element");
+    const fSpes = document.getElementById("f-specialty");
+    const fCari = document.getElementById("f-cari");
+
+    function esc(t) {
+        return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function buatKartu(a, i) {
+        const [nama, elemen, spes, rarity, berkas, baru] = a;
+        const file = berkas || nama.replace(/[^A-Za-z0-9]/g, "");
+        const n = esc(nama);
+        return `
+        <article class="char ${elemen}" style="--n:${Math.min(i, 24)}" data-i="${i}" tabindex="0" aria-label="${n}, ${NAMA_ELEMEN[elemen]}, ${spes}">
+            <div class="ikon">
+                <div class="foto" data-inisial="${esc(nama.charAt(0))}">
+                    <img src="ZZZ/${file}.jpg" alt="${n}, Agen ${NAMA_ELEMEN[elemen]} Zenless Zone Zero" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <span class="lencana sp">${IKON_SPESIALIS[spes]}</span>
+                <span class="lencana el">${IKON_ELEMEN[elemen]}</span>
+            </div>
+            <h3 class="nama">${n}</h3>
+            ${baru ? '<span class="baru">NEW</span>' : ""}
+        </article>`;
+    }
+
+    function tampilkan() {
+        const r = fRarity.value, e = fElemen.value, s = fSpes.value;
+        const q = fCari.value.trim().toLowerCase();
+
+        const hasil = AGEN.filter(a =>
+            (r === "all" || a[3] === r) &&
+            (e === "all" || a[1] === e) &&
+            (s === "all" || a[2] === s) &&
+            (q === "" || a[0].toLowerCase().includes(q))
+        );
+
+        tampil = hasil;
+        sembunyikanTip();
+        roster.innerHTML = hasil.map(buatKartu).join("");
+        kosong.hidden = hasil.length > 0;
+        jumlah.textContent = "Menampilkan " + hasil.length + " dari " + AGEN.length + " Agent";
+    }
+
+    /* ---------- Tooltip deskripsi di samping kursor ---------- */
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+
+    function tampilkanTip(kartu) {
+        const a = tampil[Number(kartu.dataset.i)];
+        if (!a) return;
+        tip.className = "tip tampil " + a[1];
+        tip.innerHTML =
+            "<h4>" + esc(a[0]) + "</h4>" +
+            '<div class="meta"><span>' + NAMA_ELEMEN[a[1]] + "</span><span>" + a[2] + "</span><span>Rank " + a[3] + "</span></div>" +
+            "<p>" + esc(deskripsiAgen(a)) + "</p>";
+    }
+
+    function geserTip(x, y) {
+        const g = 18, w = tip.offsetWidth, h = tip.offsetHeight;
+        let l = x + g, t = y + g;
+        if (l + w > window.innerWidth - 8) l = x - g - w;   /* balik ke kiri kursor kalau mentok */
+        if (t + h > window.innerHeight - 8) t = y - g - h;  /* balik ke atas kursor kalau mentok */
+        tip.style.left = Math.max(8, l) + "px";
+        tip.style.top = Math.max(8, t) + "px";
+    }
+
+    function sembunyikanTip() {
+        tip.classList.remove("tampil");
+    }
+
+    roster.addEventListener("pointerover", e => {
+        const k = e.target.closest(".char");
+        if (!k) return;
+        tampilkanTip(k);
+        geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointermove", e => {
+        if (e.target.closest(".char") && tip.classList.contains("tampil")) geserTip(e.clientX, e.clientY);
+    });
+
+    roster.addEventListener("pointerout", e => {
+        if (e.pointerType === "touch") return;  /* di layar sentuh, tooltip hilang saat ketuk di luar kartu */
+        const k = e.target.closest(".char");
+        if (k && !k.contains(e.relatedTarget)) sembunyikanTip();
+    });
+
+    /* Dukungan keyboard (Tab) */
+    roster.addEventListener("focusin", e => {
+        const k = e.target.closest(".char");
+        if (!k || !k.matches(":focus-visible")) return;
+        tampilkanTip(k);
+        const r = k.getBoundingClientRect();
+        geserTip(r.right - 24, r.top + 24);
+    });
+    roster.addEventListener("focusout", sembunyikanTip);
+
+    document.addEventListener("pointerdown", e => {
+        if (!e.target.closest(".char")) sembunyikanTip();
+    });
+    window.addEventListener("scroll", sembunyikanTip, { passive: true });
+
+    [fRarity, fElemen, fSpes].forEach(el => el.addEventListener("change", tampilkan));
+    fCari.addEventListener("input", tampilkan);
+    tampilkan();
+    </script>
+</body>
+</html>
