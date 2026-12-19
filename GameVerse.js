@@ -172,8 +172,8 @@ function initGenshin() {
            ========================================================== */
         const KARAKTER = [
             /* ----- Bintang 5 ----- */
-            ["Mitya", "electro", "sword", 5, 1],
-            ["Valeriy", "electro", "catalyst", 5, 1],
+            ["Anastasya", "cryo", "bow", 5, 1],
+            ["Danica", "electro", "claymore", 5, 1],
             ["Albedo", "geo", "sword", 5],
             ["Alhaitham", "dendro", "sword", 5],
             ["Aloy", "cryo", "bow", 5],
@@ -211,6 +211,7 @@ function initGenshin() {
             ["Lohen", "cryo", "bow", 5],
             ["Lyney", "pyro", "bow", 5],
             ["Mavuika", "pyro", "claymore", 5],
+             ["Mitya", "electro", "sword", 5],
             ["Mona", "hydro", "catalyst", 5],
             ["Mualani", "hydro", "catalyst", 5],
             ["Nahida", "dendro", "catalyst", 5],
@@ -234,6 +235,7 @@ function initGenshin() {
             ["Traveler (Geo)", "geo", "sword", 5],
             ["Traveler (Hydro)", "hydro", "sword", 5],
             ["Traveler (Pyro)", "pyro", "sword", 5],
+            ["Valeriy", "electro", "catalyst", 5],
             ["Varesa", "electro", "catalyst", 5],
             ["Varka", "anemo", "claymore", 5],
             ["Venti", "anemo", "bow", 5],
@@ -312,6 +314,8 @@ function initGenshin() {
         const TRAVELER_DESK = "Pengembara dari dunia lain yang mencari saudaranya di Teyvat. Bisa berganti ke beberapa elemen.";
 
         const DESKRIPSI = {
+            "Danica": "kepala pelayan kerajaan Snezhnaya yang keluarganya sudah turun-temurun melayani keluarga kerajaan, dan ia dikenal sebagai tangan kanan Tsaritsa.",
+            "Anastasya": "Archon Cryo ketujuh sekaligus penguasa Snezhnaya dan pemimpin Fatui. Menguasai Cryo dan bertarung dengan busur.",
             "Hu Tao": "Direktur ke-77 Wangsheng Funeral Parlor di Liyue. Meski jahil, ia serius dengan pekerjaannya dan mengorbankan sebagian HP demi serangan Pyro yang dahsyat.",
             "Furina": "Hydro Archon yang selama berabad-abad bersinar di panggung pengadilan Fontaine. Memanggil Salon Member dan membangun Fanfare untuk menguatkan tim.",
             "Columbina": "Mantan Harbinger Fatui ketiga berjuluk Damselette, kini dikenal sebagai Moon Maiden di Nod-Krai. Memperkuat reaksi Lunar dari luar arena.",
@@ -596,10 +600,6 @@ function initGenshin() {
         tampilkan();
 }
 
-/* ==========================================================
-   HALAMAN: Honkai: Star Rail  (hsr.html)
-   Kode asli dari <script> inline, dipindah apa adanya.
-   ========================================================== */
 function initHSR() {
         /* ==========================================================
            DATA KARAKTER
@@ -1088,7 +1088,7 @@ function initNTE() {
           ["Lacrimosa","Chaos","S","Main DPS (DoT)","Liquid",0,0,"1.1","Esper Chaos dari Bureau of Anomaly Control. Unggul dalam damage over time yang terus menumpuk."],
           ["Sakiri","Incantation","S","Support","Synthesis",0,0,"","Esper Incantation berpakaian jaket merah. Perannya mendukung rekan satu tim. (CEK)"],
           ["Elyms","Cosmos","S","Support / Damage","Solid",0,0,"1.5","Letnan ETD-6 penguat damage dan pendukung Instant Cycle untuk tim Cosmos."],
-          ["Akane Rin","Lakshana","S","Sub-DPS","Gas",0,0,"","Esper Lakshana yang mendampingi penyerang utama di lapangan. (CEK)"],
+          ["Akane Rin","Lakshana","S","Sub-DPS","Gas",0,0,"","Esper Lakshana yang mendampingi penyerang utama di lapangan. (CEK)","Akane-Rin"],
           ["Fadia","Psyche","S","Support","Solid",0,0,"","Esper Psyche berkacamata dengan peran pendukung tim. (CEK)"],
           ["Hathor","Lakshana","S","DPS utama","Plasma",0,1,"","Esper Lakshana penyerang utama dengan Arc Plasma."],
           ["Nanally","Anima","S","DPS utama","Plasma",0,0,"1.0","Anggota Eibon Antique Shop. Cocok dipasangkan dengan Esper Cosmos untuk memicu reaksi Blossom."],
@@ -1237,10 +1237,6 @@ function initNTE() {
         render();
 }
 
-/* ==========================================================
-   HALAMAN: Wuthering Waves  (wuwa.html)
-   Kode asli dari <script> inline, dipindah apa adanya.
-   ========================================================== */
 function initWuwa() {
         /* ==========================================================
            DATA RESONATOR
@@ -1286,14 +1282,14 @@ function initWuwa() {
             ["Jiyan", "aero", "broadblade", 5],
             ["Jianxin", "aero", "gauntlets", 5],
             ["Ciaccona", "aero", "pistols", 5],
-            ["Rover (Aero)", "aero", "sword", 5],
+            ["Rover (Aero)", "aero", "sword", 5, "RoverAero"],
             ["Cartethyia", "aero", "sword", 5],
             ["Iuno", "aero", "gauntlets", 5],
             ["Qiuyuan", "aero", "sword", 5],
             ["Sigrika", "aero", "gauntlets", 5],
             ["Qingxiao", "aero", "broadblade", 5],
             ["Verina", "spectro", "rectifier", 5],
-            ["Rover (Spectro)", "spectro", "sword", 5],
+            ["Rover (Spectro)", "spectro", "sword", 5, "RoverSpectro"],
             ["Jinhsi", "spectro", "broadblade", 5],
             ["Shorekeeper", "spectro", "rectifier", 5],
             ["Phoebe", "spectro", "rectifier", 5],
@@ -1305,7 +1301,7 @@ function initWuwa() {
             ["Taoqi", "havoc", "broadblade", 4],
             ["Danjin", "havoc", "sword", 4],
             ["Camellya", "havoc", "sword", 5],
-            ["Rover (Havoc)", "havoc", "sword", 5],
+            ["Rover (Havoc)", "havoc", "sword", 5, "RoverHavoc"],
             ["Roccia", "havoc", "gauntlets", 5],
             ["Cantarella", "havoc", "rectifier", 5],
             ["Phrolova", "havoc", "rectifier", 5],
@@ -1530,10 +1526,6 @@ function initWuwa() {
         tampilkan();
 }
 
-/* ==========================================================
-   HALAMAN: Zenless Zone Zero  (zzz.html)
-   Kode asli dari <script> inline, dipindah apa adanya.
-   ========================================================== */
 function initZZZ() {
         /* ==========================================================
            DATA AGEN
